@@ -1,3 +1,41 @@
+## 0.1.0-alpha.48 - 2026-11-29
+
+### New Features
+
+- **Interactive Live Preview Tables**:
+  - **Visual Table Rendering & In-Place Editing**: Markdown tables now automatically render as rich, interactive tables directly inside Live Preview. Click any cell to edit its content with auto-expanding inputs and live preview support for inline styles, code, math formulas, tags, and wikilinks.
+  - **Edge Controls for Rows and Columns**: Hover over rows or columns to reveal quick-action `+` and `−` handles to insert or delete rows and columns without touching raw Markdown.
+  - **Toolbar & Alignment Controls**: Access floating table tools to cycle column text alignments (Left, Center, Right) or switch to raw Markdown editing mode via the `</> Raw` button.
+  - **Seamless Keyboard Navigation**: Move smoothly between cells using `Tab` and `Shift+Tab`, jump down rows with `Enter`, insert line breaks with `Shift+Enter`, and exit editing cleanly with `Escape`.
+
+- **Custom Website Shortcuts**:
+  - **Quick-Jump Website Commands**: Define custom website shortcuts in Web Viewer settings that automatically register into the Command Palette (e.g., `Web Viewer: Open YouTube`).
+  - **Dedicated Hotkeys**: Assign custom key combinations to open your favorite websites instantly.
+  - **Context-Aware Launching**: Shortcuts automatically open in your active workspace or directly inside VaporNote if you are currently working in the scratchpad.
+
+- **Interactive Shortcut Recorder for Domain Rules**:
+  - **Visual Key Recording**: Configuring web domain bypass rules no longer requires typing raw chord text. Simply click **Add shortcut** and press your desired key combination to record it.
+  - **Shortcut Chips**: View and manage bypassed shortcuts as distinct keycap badges with one-click editing and deletion.
+
+### Improvements
+
+- **Live Preview Links & URLs**:
+  - **Clickable External Links**: External Markdown links and bare web URLs now display as distinct, clickable links with hover previews.
+  - **Background Tab Navigation**: `Cmd/Ctrl + Click` or middle-click any external link to open the page in a background tab without losing your place in the active document.
+  - **Punctuation Trimming**: Trailing punctuation marks such as periods, commas, semicolons, and unbalanced parentheses are now automatically excluded from detected URLs.
+
+- **VaporNote Navigation**:
+  - **Preserved History Stacks**: Following web links inside a VaporNote tab now properly maintains full back/forward history stacks and closed-tab restoration history.
+  - **Background Link Opening**: Links opened into new tabs from VaporNote now launch seamlessly in the background.
+
+- **Visual Polish**:
+  - **Completed Task Link Clarity**: Wikilinks and external links inside completed checklist items now retain distinct link styling and hover states with subtle dimming, preventing them from being obscured by task strikethroughs.
+
+### Fixes
+
+- **Workspace Tab Restoration**:
+  - **Custom Tab Titles**: Resolved an issue where custom workspace tab names and Home tab titles could reset to generic defaults upon reopening saved sessions.
+
 ## 0.1.0-alpha.47 - 2026-11-28
 
 ### New Features
