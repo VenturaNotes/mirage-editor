@@ -1,3 +1,35 @@
+## 0.1.0-alpha.49 - 2026-11-30
+
+### New Features
+
+- **OS-Wide Global Hotkeys**:
+  - **System-Level Command Execution**: Any Mirage shortcut can now be registered as an operating-system-level global hotkey, allowing you to trigger notes, commands, and quick-capture actions even when Mirage is minimized or another application is active.
+  - **Global Hotkey Toggle in Settings**: Added a globe icon next to hotkeys in **Settings → Hotkeys**, making it easy to toggle OS-wide shortcuts on or off with a single click.
+  - **Extension Global Suggestions**: Commands recommended by extension authors for background or capture workflows are now highlighted with a "Global Suggested" badge.
+
+- **File Renaming & Duplication**:
+  - **File Tree Context Actions**: Right-click any file in the file tree sidebar to quickly rename or duplicate it without leaving your workspace.
+  - **Toolbar Navigation Buttons**: Added dedicated **Rename File** and **Duplicate File** buttons to markdown and local file viewer toolbars, fully customizable via the `⋮` action menu and pinnable directly to the title bar.
+  - **Command Palette Integration**: Quickly trigger file operations using the new `File: Rename Current File` and `File: Duplicate Current File` commands.
+  - **Smart Duplicate Numbering**: Duplicating files automatically creates clean, incremented copies (such as `Note copy.md` and `Note copy 2.md`) while avoiding awkward repeated naming patterns.
+
+### Improvements
+
+- **Workspace & Tab Synchronization**:
+  - **Seamless Path Updates**: Renaming a file automatically updates active tabs, editor titles, split panes, and recent tab history across all workspace spaces without losing unsaved changes.
+  - **Buffer Flushing**: Active markdown editors automatically flush pending text changes to disk prior to renaming or duplicating, preventing data desynchronization.
+
+- **Extension Builder & AI Tooling**:
+  - **Multi-File Clipboard Copy**: Added a **Copy Files** button in the extension sidebar to copy selected source files directly to your system clipboard in native OS file format.
+  - **Customizable Patch Instructions**: Added an **Include Patch Instructions** toggle with live token-cost calculations, allowing you to optimize prompt size when copying bundles into external AI models.
+  - **Refined Web Viewer Settings**: Removed redundant pinning options from the Settings modal, keeping toolbar pinning streamlined directly within the URL bar dropdown menu.
+
+### Fixes
+
+- **Extension Patch Parser**:
+  - **Conversational Wrapper Support**: Fixed an issue where AI-generated patches wrapped in introductory or closing conversational text would fail to apply.
+  - **Flexible Block Delimiters**: Resolved syntax parsing errors when patches use `>>>> END` and `>>>> REPLACE` interchangeably on surgical file edits.
+
 ## 0.1.0-alpha.48 - 2026-11-29
 
 ### New Features
