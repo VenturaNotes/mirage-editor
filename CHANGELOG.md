@@ -1,3 +1,44 @@
+## 0.1.0-alpha.50 - 2026-11-30
+
+### New Features
+
+- **Visual Tab Dragging & Ghost Tabs**:
+  - **Animated Drop Indicators**: Dragging a tab into the bottom or right region of any editor pane displays a glowing blue drop indicator that previews exactly where the new split will dock.
+  - **Native View Layering**: Drop indicators render reliably over PDF and web browser tabs without being hidden or blocked by Chromium web views.
+  - **Ghost Tab Insertion**: Hovering over another pane’s tab bar shows an animated, dashed "ghost tab" previewing the exact insertion order before releasing the mouse.
+  - **Cross-Pane Reordering**: Dragging tabs across panes now seamlessly transfers content and closes emptied panes automatically without leaving awkward gaps.
+
+- **VaporNote File Management**:
+  - **Toolbar Rename & Duplicate**: Added dedicated "Rename File" and "Duplicate File" buttons to the VaporNote navigation bar for markdown notes, local files, and web views.
+  - **Pinned Action Customization**: File management actions can now be pinned or unpinned directly from the VaporNote header toolbar settings.
+
+### Improvements
+
+- **Tab Opening & Workflow Behavior**:
+  - **In-Place Tab Switching**: Clicking a file in the sidebar file tree or selecting a file in the Quick Switcher now reuses the current tab by default, keeping tab bars tidy and reducing tab sprawl.
+  - **Modifier Click to Open Adjacent Tabs**: Holding `Cmd` (macOS) or `Ctrl` (Windows/Linux) when clicking a file in the sidebar or pressing `Enter` in the Quick Switcher opens the document in a new tab to the right.
+  - **Smart Surface Routing**: Clicking files in the sidebar while VaporNote is active automatically routes and opens the file directly inside VaporNote.
+  - **Duplicated File Focus**: Duplicating a file immediately opens and focuses the new copy in the workspace or inside VaporNote depending on where the action was triggered.
+
+- **2x2 Quad Grid Workspace**:
+  - **Structured 2D Grid**: Workspace layouts now support a clean 2x2 grid capped at four panes, preventing unmanageable deeply nested splits.
+  - **Zero-Hole Auto-Rebalancing**: Closing or moving a pane automatically expands neighboring panes to cleanly fill the vacated area.
+  - **Grid State Persistence**: Split positions, column spans, and row spans are preserved accurately across workspace spaces and application restarts.
+
+- **Tab History & Navigation Reliability**:
+  - **File Rename Synchronization**: Renaming a file updates all back/forward navigation histories across active panes, closed tab histories, and saved workspace spaces.
+  - **File Deletion Pruning**: Deleting a file prunes it from tab history stacks, preventing back and forward buttons from navigating to missing files.
+
+### Fixes
+
+- **VaporNote Focus & Stability**:
+  - **In-Place Rename Updates**: Renaming a file open in VaporNote updates the title and tab state live without abruptly closing the active note.
+  - **Editor Scroll & Viewport Retention**: Switching between notes in VaporNote preserves scroll position, cursor location, and viewport state reliably.
+  - **Focus Transition Fixes**: Resolved edge cases where clicking the sidebar or switching window focus could incorrectly misroute surface focus between the main workspace and VaporNote.
+
+- **Tab Dragging Edge Cases**:
+  - **Sole-Tab Split Safeguard**: Prevented invalid split operations when attempting to split a pane containing only one tab onto itself.
+
 ## 0.1.0-alpha.49 - 2026-11-30
 
 ### New Features
