@@ -1,3 +1,30 @@
+## 0.1.0-alpha.51 - 2026-12-01
+
+### New Features
+
+- **Workspace Pane Resizing**:
+  - **Draggable Split Dividers**: You can now freely resize workspace panes horizontally and vertically by dragging the divider lines between split views.
+  - **Quick 50/50 Balance**: Double-click any split divider to instantly reset that division back to an even 50/50 proportion.
+  - **Reset Pane Proportions Command**: Added the `Workspace: Reset Pane Proportions` command to the command palette to quickly equalize all open pane dimensions across the active workspace.
+- **Outer-Edge Full-Span Drop Zones**:
+  - **Full-Width & Full-Height Splits**: Dragging a tab to the outer bottom or right edge of the workspace now allows docking it as a full-width bottom bar or full-height column that spans across existing split panes.
+
+### Improvements
+
+- **Workspace Layout & Tab Reorientation**:
+  - **Intelligent Split Flipping & Rotation**: Dragging the sole tab of a pane onto bottom or right drop zones now smoothly reorients 2-pane and L-shaped layouts (such as flipping a side-by-side view into a stacked view) without closing panes or corrupting tab states.
+  - **Full-Workspace Drop Indicators**: When dragging a tab to reorient an entire split, the drop preview now displays an edge-to-edge indicator showing the full docking area before you release.
+  - **Smooth Resizing Over Web & PDF Views**: Moving dividers over embedded Web Viewer or PDF tabs now activates an invisible drag shield, preventing native web views from capturing mouse events or causing cursor stutter during resizing.
+  - **Dynamic Sidebar Toggle Placement**: Left and right sidebar toggle buttons in tab headers now dynamically anchor to whichever panes visually occupy the top-left and top-right positions in your layout.
+- **Workspace Spaces & Layout Persistence**:
+  - **Hierarchical Layout Restoration**: Swapping between workspace spaces or restarting the editor now reliably preserves nested split branches and custom pane ratios across all active and background spaces.
+
+### Fixes
+
+- **Tab & Editor Focus Management**:
+  - **Editor Focus Retention**: Fixed an issue where returning to the main window or switching tabs could lose cursor focus if a Web Viewer tab was open in an adjacent pane.
+  - **PDF Tab Re-Focus**: Opening or clicking an already-active PDF tab in the workspace now properly focuses the document viewer.
+
 ## 0.1.0-alpha.50 - 2026-11-30
 
 ### New Features
