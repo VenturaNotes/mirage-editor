@@ -1,3 +1,34 @@
+## 0.1.0-alpha.53 - 2026-12-02
+
+### Improvements
+
+- **VaporNote Floating Workspace**:
+  - **Modernized Navigation Controls**: Replaced raw text glyphs with clean, consistent vector icons for the Back, Forward, and Reload buttons, aligning VaporNote’s appearance with the primary workspace.
+  - **Keyboard Shortcut Tooltips**: File navigation buttons now display intuitive keyboard shortcut hints (`Cmd+[` and `Cmd+]`) on hover for faster navigation.
+  - **Pre-Warmed Modals**: Standalone dialogs and search menus are now initialized in the background, allowing the Quick Switcher and Settings to open instantaneously over floating notes.
+  - **Seamless macOS Spaces Integration**: Opening dialogs from a floating VaporNote window now correctly routes and anchors modals within your current Space rather than pulling focus back to the main application window.
+  - **Clean Standalone Appearance**: Standalone modals launched from VaporNote now use a clean, transparent backdrop that eliminates distracting screen dimming and shadow artifacts.
+
+- **Settings Modal**:
+  - **Scrollable Extensions List**: The extensions sidebar now includes dedicated vertical scrolling and refined scrollbars, keeping the settings window compact and navigable even with numerous extensions installed.
+  - **Auto-Scroll Active Selection**: Switching between extension settings tabs now automatically scrolls the active entry into view within the sidebar.
+  - **Balanced Vertical Centering**: Settings, input dialogs, and confirmation prompts are now centered vertically on screen for improved visual balance, while quick switchers remain anchored near the top for rapid searching.
+
+### Fixes
+
+- **Focus & Interaction Polish**:
+  - **VaporNote Focus Retention**: Restoring or clicking into VaporNote now intelligently directs focus straight to your active note editor, browser tab, or PDF document instead of getting trapped on the outer window shell.
+  - **Unobtrusive Header Controls**: Removed harsh focus outlines from VaporNote header buttons, tabs, and controls. The opacity slider now automatically releases focus after adjustments so subsequent keystrokes go straight to your content.
+  - **Header Focus Reset on Restore**: Unminimizing VaporNote automatically clears lingering focus from header buttons, ensuring immediate typing readiness in your note.
+  - **Reliable Escape Key Dismissal**: Pressing `Escape` inside any floating modal window consistently dismisses the prompt and returns focus to your active note or web surface.
+
+- **Quick Switcher Reliability**:
+  - **Lifecycle Cleanup**: Resolved an issue where rapidly opening and closing search palettes could retain background listeners or query timers, preventing duplicate results and ensuring lightweight memory usage.
+
+- **Application Stability**:
+  - **Safe Process Output Handling**: Added safeguards around background console and standard output streams, preventing unexpected application terminations caused by broken terminal pipes.
+  - **Clean Render Process Exit**: Suppressed false crash warnings during expected, clean web view shutdowns.
+
 ## 0.1.0-alpha.52 - 2026-12-02
 
 ### New Features
