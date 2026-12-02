@@ -1,3 +1,26 @@
+## 0.1.0-alpha.52 - 2026-12-02
+
+### New Features
+
+- **Mirage Cloud Preview**:
+  - **Dedicated Cloud Hub**: Added a new Mirage Cloud preview section at the top of the Settings sidebar, making it easy to discover upcoming edge infrastructure designed to complement Mirage Editor's 100% free, local-first foundation.
+  - **Interactive Plan Preview**: Explore upcoming features—including zero-knowledge End-to-End Encrypted Sync, real-time folder collaboration, and 1-click web publishing—with an interactive plan switcher showcasing monthly and discounted annual options.
+  - **Command Palette Integration**: Quickly jump straight into the new preview screen at any time using the `Settings: Open Mirage Cloud` command.
+
+- **AirSketch Anywhere Cloud Relay (Coming Soon)**:
+  - **Cross-Network Tablet Drawing**: AirSketch can now stream tablet strokes over secure edge relays, allowing you to use your iPad or mobile tablet on cellular networks, coffee shops, or campus Wi-Fi without needing to be on the same local subnet.
+  - **One-Click Tablet Pairing**: Easily copy secure room pairing links directly from settings to start drawing on your remote tablet immediately without manual IP or port configuration.
+
+### Improvements
+
+- **Home Workspace Screen**:
+  - **Mirage Cloud Quick Access Tile**: Added a new "Mirage Cloud" shortcut tile to the Home view for fast navigation to cloud settings.
+  - **Seamless Shortcut Migration**: Upgraded vault settings to preserve your personalized layout, automatically placing the new tool tile alongside existing tools without resetting or reordering custom note shortcuts.
+
+- **AirSketch Connectivity**:
+  - **Automatic Reconnection**: The tablet drawing interface now includes resilient WebSocket recovery with automatic reconnect logic, keeping drawing sessions intact across momentary network drops.
+  - **Unified Canvas Syncing**: Bidirectional updates ensure stroke commits, shape creations, and document switches synchronize smoothly between your desktop editor and external drawing devices.
+
 ## 0.1.0-alpha.51 - 2026-12-01
 
 ### New Features
