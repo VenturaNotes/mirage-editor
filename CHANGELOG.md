@@ -1,3 +1,29 @@
+## 0.1.0-alpha.54 - 2026-12-02
+
+### New Features
+
+- **File Management & Move to Folder**:
+  - **Interactive Folder Picker**: Quickly move notes, local PDFs, or file assets to any folder in your vault using a fuzzy-search modal that supports searching existing folders, moving directly to the vault root, or creating new folders on the fly.
+  - **Pinnable Toolbar Actions**: Added a dedicated "Move to Folder" button that can be pinned to the note header, local web/PDF toolbar, and VaporNote window for one-click access.
+  - **Sidebar Context Menu & Commands**: Access file movement from anywhere via the file tree right-click menu or by running `File: Move Current File to Folder` from the Command Palette.
+  - **Seamless Workspace Sync**: Automatically flushes active editor changes, updates open tabs and backlinks, re-indexes metadata, and notifies VaporNote windows without losing editor state.
+- **Quick Switcher Note Creation**:
+  - **Instant Creation with Shift+Enter**: Press `Shift + Enter` on any query in the Quick Switcher to immediately create and open the note.
+  - **Custom Default Destination**: Set a dedicated folder under Settings for notes created via the Quick Switcher, keeping newly drafted thoughts organized away from your vault root.
+
+### Improvements
+
+- **Quick Switcher & Rule Routing**:
+  - **Fallback Destination Support**: Custom symbol prefix rules without an explicit folder destination now automatically inherit the Quick Switcher default folder.
+  - **Updated Search Hint**: The Quick Switcher search bar now displays a hint reminding you of the `Shift+Enter` shortcut to create notes instantly.
+- **Settings Clarity & UI Polish**:
+  - **Clearer Note Location Descriptions**: Clarified settings copy to distinctly separate note creation behavior triggered by unresolved editor wikilinks (`[[Note]]`) from Quick Switcher creation.
+  - **Button Label Cleanup**: Streamlined button copy across settings panels for a cleaner, consistent look.
+- **Extension SDK Enhancements**:
+  - **Native File Picker (`suggestFile`)**: Extensions can now invoke Mirage's zero-latency fuzzy file selector complete with custom filtering and pagination.
+  - **Dynamic Suggest Providers**: Upgraded `suggest()` modal API to accept dynamic search providers for asynchronous, real-time query handling.
+  - **Active File Access (`getActiveFile`)**: Added a convenient workspace accessor allowing extensions to retrieve the active file path, CodeMirror editor instance, and workspace leaf.
+
 ## 0.1.0-alpha.53 - 2026-12-02
 
 ### Improvements
