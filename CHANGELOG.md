@@ -1,3 +1,42 @@
+## 0.1.0-alpha.55 - 2026-12-03
+
+### New Features
+
+- **Interactive Frontmatter Properties**:
+  - **Inline Key and Value Editing**: Click directly on any property name or scalar value in Live Preview to edit it inline, with seamless `Tab` navigation between keys and values.
+  - **YAML List & Tag Pills**: Multi-value properties such as tags, aliases, and parent notes now render as visual tag pills with dedicated controls to add (`+`) or remove (`✕`) individual items.
+  - **Quick Clear Action**: Added a trash icon to the Properties card header to remove all frontmatter properties in a single click.
+  - **Streamlined Property Creation**: The "Add Property" row now commits automatically on `Enter` or loss of focus without requiring manual confirmation buttons.
+
+- **Quick Switcher Note Creation Card**:
+  - **Actionable Empty State**: Searching for a note that does not exist now presents an interactive creation card previewing the target note title, destination folder, and rule mapping.
+  - **Dedicated Shortcut**: Trigger immediate note creation directly from the card or by pressing `Shift + Enter`.
+
+### Improvements
+
+- **Quick Switcher Layout & Sizing**:
+  - **Stacked Result Display**: Search results now display in a readable multi-line layout featuring the note title, folder path with folder icon, and matching aliases.
+  - **Expanded Viewport**: Increased the modal height to 660px, allowing you to browse significantly more results without cramped scrolling.
+  - **Immediate Indexing**: Newly created notes from the Home View, Quick Switcher, or external sources appear instantly in search and recent file lists without requiring manual re-indexing.
+
+- **Global Search Infinite Scroll**:
+  - **Automatic Pagination**: Replaced the manual "Show More Results" button with smooth, infinite scrolling that loads additional matching files as you reach the bottom of the list.
+  - **Custom Dark Scrollbar**: Updated the search panel with a styled dark track and blue accent thumb to match the workspace theme.
+
+- **Markdown Editor & Raw Frontmatter Handling**:
+  - **Frontmatter Pasting**: You can now paste complete YAML frontmatter blocks directly into empty files or at the top of existing notes without typing guards blocking input.
+  - **Full Document Navigation in Raw Mode**: When viewing or editing raw YAML frontmatter, `Select All` (`Cmd+A` / `Ctrl+A`) and jumping to the document start now encompass line 1 rather than being clamped to the body text.
+
+### Fixes
+
+- **External File Synchronization**:
+  - **Unsaved Edit Protection**: External disk updates are automatically skipped if you have unsaved keystrokes in your current tab, preventing external tools from overwriting your active work.
+  - **Seamless Diff Updates**: External changes are applied using minimal text diffing, preserving your scroll position and selection without jarring page jumps.
+  - **Workspace & Live Space Coverage**: External edits now reliably sync across open background tabs and inactive Live Spaces.
+
+- **Quick Switcher Input Guards**:
+  - **Prevented Accidental File Creation**: Pressing plain `Enter` on unmatched file queries no longer triggers accidental blank note creation; note creation now strictly requires `Shift + Enter` or clicking the creation card.
+
 ## 0.1.0-alpha.54 - 2026-12-02
 
 ### New Features
