@@ -1,3 +1,37 @@
+## 0.1.0-alpha.56 - 2026-12-03
+
+### New Features
+
+- **Workspace Startup Screen**:
+  - **Polished Launch Experience**: Added a smooth startup loading screen complete with app branding, an animated progress bar, and real-time status updates while your vault initializes.
+  - **Flicker-Free Booting**: Keeps the editor chrome and sidebars cleanly hidden until your workspace is fully ready, eliminating layout jumps and interface flashing on launch.
+
+- **List Indentation Guides for Code Blocks**:
+  - **Visual Hierarchy Alignment**: Introduced vertical indent guide lines that visually connect indented code blocks to their parent list items, making complex nested note structures easier to follow.
+
+### Improvements
+
+- **Nested Code Blocks in Live Preview**:
+  - **List-Aware Code Formatting**: Fenced code blocks located under bullet lists, numbered lists, and task checkboxes now align dynamically with their parent list items.
+  - **Hidden Container Indentation**: Leading whitespace used for list structure is cleanly hidden in Live Preview, allowing code blocks to align flush with your list content while maintaining relative code indentation.
+  - **Synchronized Fence Visibility**: Both opening and closing code fences now remain visible whenever your cursor or text selection is anywhere inside the block, making editing much more intuitive.
+  - **Clean Code Copying**: Copying code blocks nested inside lists automatically strips the surrounding list indentation while preserving internal formatting and spacing.
+  - **Deep Nesting Support**: Improved block detection so that deeply indented code fences are properly styled and recognized even beneath multi-level lists.
+
+- **Keyboard Navigation & Cursor Control**:
+  - **Smart Arrow Key Traversal**: Pressing `ArrowLeft` or `ArrowRight` (as well as `Shift + Arrow` for text selection) smoothly jumps past hidden list indentation when navigating into or out of nested code blocks.
+  - **Cursor Clamping**: Automatically prevents the cursor from getting stranded in hidden whitespace within Live Preview, keeping text navigation natural.
+  - **Preserved Source Mode**: Raw cursor behavior and all leading indentation remain completely untouched when editing in raw Source mode.
+
+- **Sidebar Interface**:
+  - **Streamlined File Explorer**: Removed redundant header controls and simplified the empty state messaging when no vault is open for a cleaner, distraction-free sidebar.
+
+### Fixes
+
+- **Live Preview Code Blocks**:
+  - **Ghost Whitespace Trapping**: Fixed an issue where the text cursor could get stuck in invisible indentation characters before code lines or code fences.
+  - **Asymmetric Fence Toggling**: Resolved an issue where only a single code fence would expand when placing the cursor inside an indented code block.
+
 ## 0.1.0-alpha.55 - 2026-12-03
 
 ### New Features
