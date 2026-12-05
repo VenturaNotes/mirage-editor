@@ -1,3 +1,23 @@
+## 0.1.0-alpha.57 - 2026-12-04
+
+### New Features
+
+- **Extension Platform & Dialogs**:
+  - **Targeted File Picker Filters**: Modals and extension-driven file searchers can now specify file extension whitelists (such as limiting results to `.md` or `.pdf`) and exclude specific paths, making vault browsing workflows more focused.
+  - **Dynamic Editor Mode Switching**: Extensions can now detect and switch between Live Preview and Source editing modes programmatically.
+
+### Improvements
+
+- **Quick Switcher & Command Modals**:
+  - **Smooth Pagination for Filtered Lists**: Searching through custom commands and plugin item lists now paginates smoothly during infinite scrolling while properly preserving filtered match counts.
+  - **Item Metadata Fidelity**: Selecting custom switcher items now reliably preserves custom metadata and attributes attached to the item when resolving selections.
+  - **Scoped Query Caching**: Quick Switcher indexing now factors in active file exclusions and extension rules, preventing cache overlap and delivering accurate, zero-latency results.
+
+### Fixes
+
+- **Quick Switcher & Search Dialogs**:
+  - **Query Collision Prevention**: Isolated asynchronous search events with dedicated request IDs, preventing background queries from cross-talking or accidentally overwriting active file switcher results when typing or navigating rapidly.
+
 ## 0.1.0-alpha.56 - 2026-12-03
 
 ### New Features
