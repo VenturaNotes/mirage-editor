@@ -1,3 +1,34 @@
+## 0.1.0-alpha.58 - 2026-12-05
+
+### New Features
+
+- **AI Planner — Dynamic Columns View**:
+  - **Focus & Map Modes**: Switch seamlessly between a distraction-free single-column execution carousel (**Focus Mode**) and a comprehensive dependency roadmap (**Map Mode**) to visualize and manage tasks across execution tiers (Ready, 1 Step Away, N Steps Away).
+  - **Interactive Drag-to-Link & Snipping**: Drag from any task card's connection port (`→`) to establish dependencies visually in Map Mode, or click directly on any connection curve to snip and remove dependencies.
+  - **Blocker & Unlocks Peek Drawers**: Expand detailed breakdown drawers on task cards to inspect upstream blocker chains or downstream unlocked tasks, complete with one-click column jump shortcuts and active path highlights.
+  - **Quick-Search Link Picker**: Click a task's connection port in Focus Mode to open a keyboard-driven quick-link menu with live search filtering to rapidly block or link tasks.
+
+- **AI Planner — Hierarchical List View**:
+  - **Nested Task Trees & Folding**: View today's tasks in a collapsible tree structure based on prerequisites, complete with subtask count badges and a global "Fold All / Expand All" toggle.
+  - **Drag-and-Drop Re-parenting**: Drag task cards to reassign dependencies on the fly. Hold <kbd>Option</kbd> / <kbd>Alt</kbd> while dragging to share a prerequisite across multiple goals, or drag outward to promote a task to a top-level goal.
+  - **Inline Task Renaming**: Double-click any task title in the list or columns view to edit it in place; changes update across your notes while safely preserving indentation, `#today` tags, completion stamps, and block references.
+  - **Shared Prerequisite Badges**: Easily identify bottleneck tasks with shared badge indicators (`×N`) that reveal when a single subtask is blocking multiple parent goals.
+
+### Improvements
+
+- **Goals & Tasks Graph**:
+  - **Upgraded Graph Physics**: Integrated a refined layout physics engine featuring smoother settling, black hole orbital gravity, collision avoidance, and dynamic real-time neighbor accommodation while dragging nodes.
+  - **One-Click Camera Fit**: Added a dedicated **Fit** button in the canvas viewport to automatically frame and center all goals and tasks within view.
+  - **Confluent Junction Bundling**: Added a toggle in graph settings to merge complex, multi-parent connections into sleek junction nodes, drastically decluttering dense maps.
+
+- **Agenda & Calendar Views**:
+  - **Full-Text Hover Tooltips**: Truncated agenda items in both the month grid and the week view's all-day section now display their full title and scheduled time range on hover.
+
+### Fixes
+
+- **Agenda & Calendar Views**:
+  - **Day Column Width Distortion**: Constrained grid column sizing so long task or event titles can no longer force individual day columns to expand, maintaining strict alignment across week headers, all-day rows, and hourly timelines.
+
 ## 0.1.0-alpha.57 - 2026-12-04
 
 ### New Features
