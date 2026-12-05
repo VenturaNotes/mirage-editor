@@ -1,3 +1,27 @@
+## 0.1.0-alpha.59 - 2026-12-05
+
+### New Features
+
+- **Resizable Left Sidebar**:
+  - **Custom Width Dragging**: You can now click and drag the right edge of the left sidebar to adjust its width anywhere between 180px and 640px to comfortably fit long file trees or deep search results.
+  - **Saved Preferences & Quick Reset**: Your custom sidebar width is automatically remembered across app restarts. Double-clicking the resize handle instantly resets the sidebar back to its default 260px width.
+
+### Improvements
+
+- **Sidebar Collapse & Expand Animations**:
+  - **Smooth Sliding Transitions**: Both the left and right sidebars now feature fluid slide and fade animations when collapsing or expanding, replacing abrupt layout cut-offs.
+  - **No Content Squishing**: Sidebar contents maintain their structured layout during collapse and expansion animations, preventing jarring text reflows or visual clipping.
+  - **Responsive Drag Resizing**: Smoothing transitions are automatically disabled during active mouse dragging to guarantee immediate, zero-lag resize tracking.
+- **AI Planner Interface**:
+  - **Cleaner Mode Switcher**: Simplified the toolbar layout by removing excess iconography from the Focus and Map mode buttons and instructional banners for a more refined, distraction-free appearance.
+- **Right Sidebar Workspace**:
+  - **Streamlined Header**: Cleaned up the top mode switcher bar across Extensions and AI Planner views.
+
+### Fixes
+
+- **Window Layout & Webview Alignment**:
+  - **Synchronized Viewport Bounds**: Resolved visual misalignment and stuttering when expanding collapsed sidebars or opening global search by forcing immediate layout recalculations alongside smooth webview bounds synchronization.
+
 ## 0.1.0-alpha.58 - 2026-12-05
 
 ### New Features
