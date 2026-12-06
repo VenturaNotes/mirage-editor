@@ -1,3 +1,22 @@
+## 0.1.0-alpha.60 - 2026-12-06
+
+### New Features
+
+- **Right Sidebar**:
+  - **Double-Click Width Reset**: Double-clicking the right sidebar's drag handle now instantly resets it to its default width (360px), bringing quick-reset parity with the left sidebar.
+  - **Interactive Tooltip Hints**: The sidebar handle tooltip now highlights the double-click reset capability for easier discovery.
+
+### Improvements
+
+- **Sidebar Transitions & Animation Polish**:
+  - **Smooth Reset Animations**: Resetting either sidebar now coordinates transitions seamlessly, preventing visual snapping and ensuring workspace webviews glide smoothly into their target dimensions.
+  - **Fluid Inner Panel Scaling**: Left sidebar panels—including the file tree, search view, and mode tabs—now stretch smoothly across the full width of the sidebar during resizing transitions rather than jumping abruptly.
+
+### Fixes
+
+- **Sidebar Resizing**:
+  - **Accidental Drag States**: Clicking on a sidebar border without dragging no longer activates the resizing cursor or triggers unnecessary layout recalculations and configuration saves.
+
 ## 0.1.0-alpha.59 - 2026-12-05
 
 ### New Features
