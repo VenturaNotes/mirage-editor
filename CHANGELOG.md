@@ -1,3 +1,35 @@
+## 0.1.0-alpha.62 - 2026-12-07
+
+### New Features
+
+- **Wikilink Autocomplete**:
+  - **Inline Note Suggestions**: Typing `[[` inside the editor now triggers a floating suggestion menu showing matching notes, attachments, and aliases as you type.
+  - **Heading & Section Deep Linking**: Typing `#` within a wikilink (such as `[[Note Name#` or `[[#`) instantly lists headings within that file, making section-level links fast and effortless.
+  - **Fluid Keyboard & Mouse Navigation**: Quickly navigate suggestions using `Arrow Up` and `Arrow Down`, press `Enter` or `Tab` to insert, or press `Escape` to dismiss. Hovering and clicking suggestions with your mouse is fully supported.
+  - **Smart Duplicate Disambiguation**: When multiple files share the same name across different folders, suggestions automatically expand to show their relative folder paths to prevent broken links.
+  - **Rich Visual Details**: The popover displays search match highlighting, non-markdown filetype badges, parent folder paths, and note alias previews.
+
+### Improvements
+
+- **Bracket Auto-Closing & Editing**:
+  - **Automatic Bracket Pairing**: Typing `[` now automatically creates the closing `]`, and typing an additional `[` expands it into `[[]]`.
+  - **Seamless Overtyping**: Typing `]` while positioned directly before a closing bracket overtypes it cleanly instead of inserting duplicates.
+  - **Paired Bracket Deletion**: Pressing `Backspace` between empty brackets (such as `[]` or `[[]]`) now removes the paired opening and closing brackets together.
+  - **Code Block Isolation**: Wikilink suggestions and bracket automations are automatically disabled inside inline code spans and fenced code blocks.
+
+- **Quick Switcher & Recency Ranking**:
+  - **Recency-First Search Results**: Quick Switcher and link completion algorithms now strongly prioritize files you have recently opened or modified, surfacing active notes ahead of older files that happen to have shorter titles.
+  - **Unified Cross-Window Recency**: Opening documents from anywhere in the app—including VaporNote windows and the Home dashboard—now instantly updates your recent file history.
+  - **Prefixed Title Matching**: Improved query matching automatically accounts for common organizational prefixes (such as `(T) Daily`), allowing you to find files faster by their core keywords.
+
+### Fixes
+
+- **Editor**:
+  - **Line Jump After Lists**: Fixed an issue where pressing `Enter` on a plain text line following a bullet list would jump an extra line downward instead of creating a single newline. Indentation is now accurately preserved without unwanted extra blank lines.
+
+- **VaporNote**:
+  - **Wikilink Resolution**: Resolved an issue where opening structured wikilinks or links containing custom anchors could fail to launch the target file or preview.
+
 ## 0.1.0-alpha.61 - 2026-12-07
 
 ### New Features
