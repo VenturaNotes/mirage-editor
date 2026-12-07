@@ -132,7 +132,7 @@ Mirage keeps untrusted web content, heavy PDFs, and the terminal out of the main
 
 ### Engineering notes
 
-For the technically curious, here are some of the decisions under the hood.
+Technical decisions under the hood.
 
 - **Isolated web views.** Web and PDF tabs run as native `WebContentsView`s in their own processes, the approach Electron recommends over the `<webview>` tag. Views are explicitly destroyed on close, so memory returns to the system.
 - **Keyboard handoff.** Embedded pages can swallow keystrokes, so Mirage intercepts keys in the main process and hands focus between web, PDF, and note panes. Shortcuts behave the same everywhere.
@@ -142,7 +142,7 @@ For the technically curious, here are some of the decisions under the hood.
 - **Streaming backlink indexing.** PDF citation indexing runs in small background batches with per-tab cancellation to hold a smooth frame rate.
 - **Layout-aware shortcuts.** A chord normalizer handles macOS and Windows/Linux modifiers, shifted symbols, and software layouts like Dvorak and Colemak, and warns on conflicts.
 - **Watcher-loop protection.** The vault's file watcher ignores the app's own recent writes, so saving never retriggers itself.
-- **Automated tests.** 300+ unit tests, including source-invariant checks that guard critical function signatures and IPC channels.
+- **Automated tests.** Unit tests include source-invariant checks that guard critical function signatures and IPC channels.
 
 ---
 
