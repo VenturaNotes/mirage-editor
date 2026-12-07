@@ -1,95 +1,115 @@
 # Mirage Editor
 ![status](https://img.shields.io/badge/status-alpha-orange) ![platform](https://img.shields.io/badge/platform-macOS-lightgrey)
 
-
-<img width="2880" height="1800" alt="image" src="https://github.com/user-attachments/assets/0c53751c-4475-4de9-8997-93a6dad7d627" />
+<img width="2880" height="1800" alt="Mirage Editor Interface" src="https://github.com/user-attachments/assets/0c53751c-4475-4de9-8997-93a6dad7d627" />
 
 <p align="center"><b>Your research workflow in one window.</b></p>
 
 ## Why Mirage?
 
-Mirage is a unified research environment. Instead of juggling a notes app, a browser, a PDF reader, and a task manager, you get all of them in a single window. A session might look like this:
+Mirage is a unified research environment. Instead of context-switching between a notes app, a web browser, a PDF reader, a terminal, and a task manager, you get all of them orchestrated within a single window. A typical research session might look like this:
 
-> Read a PDF, pin a citation to an exact point on page 4, open the source in the next pane, track the task in the status bar, and keep a translucent note floating on top.
+> Read a research paper in a native PDF view, drop a precision anchor on an exact diagram on page 4, quote the finding in your Markdown note in the adjacent pane, run an AI CLI in the floating terminal, track the task in the status bar, and keep a translucent note floating across your macOS Spaces.
 
-Your work is stored as plain files in a folder you control. Notes are Markdown, drawings are SVG, and per-vault settings are JSON. There is no proprietary database and no lock-in.
+Your work is stored as plain files in a folder you control. Notes are standard Markdown, diagrams and drawings are vector SVG, and workspace settings are JSON. There are no proprietary databases and zero vendor lock-in.
 
 ---
 
 ## Highlights
 
-| | |
+| Feature | Description |
 | :--- | :--- |
-| **Precision PDF anchors** | Pin a link to an exact point on a PDF page, and citing notes stay in sync when you move the pin |
-| **Built-in browser** | Sandboxed tabs with restorable history, search-engine choice, ad blocking, and incognito mode |
-| **Floating terminal** | A real PTY that stays alive in the background |
-| **Split-pane workspace** | Notes, web pages, and PDFs side by side, with drag-and-drop tab splitting |
-| **Linked notes** | `[[wikilinks]]` with aliases, bidirectional backlinks, and unresolved-link styling |
-| **Live Preview editor** | CodeMirror 6 with in-place rendering of headings, task checkboxes, lists, images, KaTeX math, and a YAML properties card |
-| **VaporNote** | A translucent, floating multi-tab companion window |
-| **Planner** | Goals graph, agenda calendar, recurring tasks, and iCloud Calendar sync |
-| **Encryption** | Per-note AES-256-GCM encryption; plaintext never touches disk |
-| **Extensible** | Zero-build vault plugins with hot reload, plus a script runner |
+| **Precision PDF Anchors** | Pin citations to exact spatial coordinates on PDF pages; citing notes across your vault update automatically if you move the pin. |
+| **Integrated Browser** | Sandboxed Chromium web tabs with full history restoration, search engine choice, YouTube video controls, ad blocking, and incognito mode. |
+| **Floating Terminal** | An 8-direction resizable pseudo-terminal (`node-pty` + `xterm.js`) with tabs and focus mode that stays alive in the background. |
+| **Split-Pane Workspace** | Flexible binary split layout supporting notes, web pages, and PDFs side-by-side with intuitive drag-and-drop tab docking. |
+| **Live Preview Editor** | CodeMirror 6 editor with in-place rendering of headings, checkboxes, tables, images, KaTeX math, and interactive YAML properties cards. |
+| **VaporNote Companion** | A translucent, floating multi-tab companion window that can float inside the app or travel across all macOS Spaces. |
+| **Goals Graph & Agenda** | Directed acyclic graph (DAG) of goals and subtasks, an hourly agenda calendar with drag-to-reschedule, and background iCloud Calendar (CalDAV) sync. |
+| **AI Planner & Daily Anchors** | Negotiate daily execution DAGs with your favorite LLM, manage recurring daily habits, and automate completed task archiving. |
+| **Per-Note Encryption** | Client-side AES-256-GCM encryption for sensitive `.mdenc` notes; plaintext is held strictly in memory and never touches disk. |
+| **AirSketch Tablet Pad** | Low-latency stylus sketchpad for iPad and tablets with palm rejection and shape tools; syncs live into vector SVGs in your notes. |
+| **Extensible Ecosystem** | Zero-build local extensions with hot reload, a right-sidebar AI Workbench with rollback history, and a verified community catalog. |
 
 ---
 
 ## Feature Tour
 
-### Notes
-- Interactive Markdown with smart list continuation, indent/outdent, and `Cmd+Shift+8/7/C` for bullet, numbered, and checkbox lists.
-- Checking a task can stamp it with a completion date and a link back to the source note.
-- Quick Switcher (`Cmd+O`) with custom prefix rules and alias matching. Heading Switcher (`Cmd+Shift+H`) and global vault search with a tag explorer.
-- Choose where new notes from unresolved links are created: vault root, next to the active note, or a custom folder.
-- A lightweight code view for peeking at and editing script files without leaving the app.
+### Notes & Editor
+- **Live Preview & Source Modes (`Cmd+E`)**: Seamless in-place Markdown rendering powered by CodeMirror 6. Toggle instantly to raw source view whenever needed.
+- **Interactive Checklist Workflow**: Checkboxes (`- [ ]`) support automatic completion dates (`✅ YYYY-MM-DD`) and active note provenance link stamping (`[[SourceNote]]`).
+- **Interactive Tables & Properties**:
+  - Visual table widget with cell editing, column alignment cycling, row/column addition and deletion, and raw Markdown toggle.
+  - Interactive YAML Properties card for frontmatter metadata, supporting list pills, inline key renaming, and one-click URL launching.
+- **Math & Syntax Highlighting**: In-place KaTeX rendering for inline (`$...$`) and block (`$$...$$`) math, plus syntax highlighting and copy buttons across dozens of programming languages.
+- **Fast Navigation**:
+  - **Quick Switcher (`Cmd+O`)**: Fast fuzzy file search with custom prefix rules (e.g. scoping to specific folders), alias matching, and recent history ranking.
+  - **Heading Switcher (`Cmd+Shift+H`)**: Jump directly to any heading level in the active note.
+  - **Global Vault Search (`Cmd+Shift+F`)**: Multi-threaded worker search supporting exact phrases, regex (`.*`), tag queries, and path filters.
+- **Safe Linking & Disambiguation**: Bidirectional `[[wikilinks]]` with negative caching for fast lookups. When creating notes that share a name with existing files, Mirage automatically path-qualifies references across the vault to eliminate broken backlinks.
 
-### Web
-- Browse in tabs next to your notes. `Cmd+L` focuses the address bar, `Cmd+[` and `Cmd+]` navigate history, and `Cmd+Shift+S` opens a smart search prompt.
-- Reopening a closed tab (`Cmd+Shift+T`) restores its full back/forward history.
-- Search engines: Google, DuckDuckGo, Bing, Brave, Ecosia, Kagi, or a custom URL.
-- Optional ad blocker, video playback-speed controls, an incognito session, and one-click cache and cookie clearing.
-- Dedicated popup windows for OAuth and single sign-on flows.
+### Built-in Web Viewer
+- **Multi-Tab Research Browsing**: Browse documentation and papers alongside your notes without switching apps.
+- **Keyboard-First Navigation**: `Cmd+L` focuses the address bar, `Cmd+[` and `Cmd+]` navigate history, `Cmd+R` reloads, and `Cmd+Shift+S` opens a smart web search prompt.
+- **Session Restorability**: Reopening closed tabs (`Cmd+Shift+T`) restores complete back/forward navigation stacks.
+- **Configurable Engines**: Search via Google, DuckDuckGo, Bing, Brave, Ecosia, Kagi, or a custom query URL.
+- **Enhancements**:
+  - Built-in network ad blocker and automated YouTube sponsor/ad fast-forwarding.
+  - Video playback speed hotkeys (`D`/`S` speed adjustment, `R` reset, `H` hide player overlays, `F` in-window fullscreen).
+  - Domain bypass rules allowing specific websites (like Google Docs or Figma) to intercept native keyboard shortcuts.
+  - Website Shortcuts: Pin frequently visited websites directly into the Command Palette or assign them custom hotkeys.
+  - Dedicated popups for external OAuth and single sign-on flows.
 
-### PDFs
-- Pin anchors to exact coordinates: `[[paper.pdf#p=4&pt=350,620|Paper, p. 4]]`.
-- A slide-out drawer lists every note in the vault that cites the PDF, grouped by page, with snippets.
-- Hold `Cmd` and drag a pin to move it, and every citing note updates automatically.
-- Selectable text, link annotations, cursor-anchored zoom, and a "chalkboard" dark mode (`Alt+D`).
+### Precision PDF Anchors
+- **Spatial Coordinate Citations**: Pin exact citations to PDF pages: `[[paper.pdf#p=4&pt=350,620|Paper, p. 4]]`.
+- **Citing Drawer**: A slide-out panel lists every note across your vault citing the PDF, grouped by page with context snippets.
+- **Interactive Relocation**: Hold `Cmd` and drag an anchor pin to a new position on the page—every note citing that pin across your vault updates its link coordinates automatically.
+- **Reading Comfort**: Smooth element-anchored zoom, selectable text layer, link annotation support, in-document search (`Cmd+F`), and a chalkboard dark mode (`Alt+D`).
 
-### Terminal
-- A native pseudo-terminal (`node-pty` + `xterm.js`) that floats above notes and web tabs and is resizable in 8 directions.
-- Run anything you'd run in a normal terminal, from Neovim to AI coding CLIs like Claude Code, without leaving your notes.
+### Floating Terminal
+- **Native PTY Integration**: Powered by `node-pty` and `xterm.js`, providing full shell fidelity (Zsh, Bash, PowerShell).
+- **Multi-Tab Architecture**: Open multiple terminal tabs, drag-and-drop to reorder, double-click to rename, and run background processes or AI agents uninterrupted.
+- **Focus Mode & Resizing**: 8-directional edge resizing, quick recentering, and an ambient focus mode with backdrop blur.
 
 ### VaporNote
-- A floating, translucent window (`Alt+M` to minimize, `Alt+F` for fullscreen) with its own tabs for Markdown, web pages, PDFs, and images.
-- Opacity slider, edge resizing, and live sync with the main workspace and the files on disk.
+- **Floating Companion Window**: A companion window (`Alt+M` to minimize, `Alt+F` for fullscreen) hosting multiple tabs for Markdown notes, web pages, PDFs, and images.
+- **macOS Spaces Integration**: Choose between an in-app floating window or an OS-wide panel that stays always-on-top across all your virtual desktops and external applications.
+- **Live Sync**: Markdown edits in VaporNote sync bi-directionally in real time with the main workspace and disk.
 
-### Planning
-- **Goals Graph** (`Cmd+Shift+G`): a force-directed map of goals, projects, and subtasks, with impact coloring and collapsible branches.
-- **Agenda** (`Cmd+Shift+A`): week and month views, drag-to-reschedule, recurrence rules, and overdue alerts.
-- **iCloud Calendar** via CalDAV, with calendar filtering and background sync.
-- Pin the task you're working on to the status bar.
+### Planning & Tasks
+- **Goals Graph (`Cmd+Shift+G`)**: A physics-based directed acyclic graph (DAG) mapping high-level goals, projects, and subtasks with priority coloring (`#high`, `#medium`, `#low`), cycle prevention, and expandable depth frontiers.
+- **Agenda Calendar (`Cmd+Shift+A`)**:
+  - Week and month views with an active "now" line indicator and drag-to-reschedule hourly time slots.
+  - Direct iCloud Calendar sync via CalDAV with calendar color coding and multi-calendar filtering.
+  - Support for recurring tasks (`RRULE`), time notifications, and overdue task alerts.
+- **Task Board & List (`Cmd+Shift+L`)**: Kanban columns grouped by priority and a virtualized task checklist.
+- **Task Archiver**: Automatically extracts completed task trees and appends them to monthly archive files (`(Archive) YYYY-MM.md`) while preserving note headings.
+- **AI Planner Sidebar**:
+  - Negotiate daily priorities with an AI assistant via prompt bundling and one-click clipboard apply.
+  - Visual DAG execution queue highlighting unblocked tasks ready to work on.
+  - Deterministic Daily Anchors: Template-driven daily habit spawning, automatic roll-over, and archiving.
+  - Active task tracking pinned to the status bar.
 
 ### Spaces & Security
-- **Spaces** (`Cmd+Shift+P`): switch between virtual workspaces such as Default, Work, and Research, each with its own layout and tabs.
-- **Encrypted notes** (`.mdenc`): AES-256-GCM with PBKDF2 (210,000 iterations). Notes decrypt only in memory and re-encrypt on save.
+- **Spaces (`Cmd+Shift+P`)**: Organize distinct workflows (e.g. *Default*, *Research*, *Client Work*) into virtual workspaces, each remembering its own split layout, active tabs, and history.
+- **Encrypted Notes (`.mdenc`)**: AES-256-GCM encryption with PBKDF2 key derivation (210,000 iterations). Plaintext is held strictly in memory during an active session and is re-encrypted before touching disk.
 
 ### AirSketch
-- Draw on an iPad or tablet with Apple Pencil, including palm rejection, shapes, and lasso. Drawings save as SVG in your vault and sync live to the desktop note.
+- **Live Drawing Canvas**: Draw on an iPad or tablet with Apple Pencil support, pressure sensitivity, palm rejection, vector shapes, lasso selection, and zoom.
+- **Instant Note Sync**: Drawings save as vector `.svg` files in your vault and automatically update live inside note image embeds.
 
 ### Extending Mirage
-- **Vault plugins** live in `.mirage-editor/plugins/<id>/` as plain CommonJS with a `manifest.json`. Edits hot-reload with no restart, and a built-in scaffolder creates a template.
-- **Script Runner** turns any `.js` file in a designated folder into a Command Palette entry, with access to the app, vault, and workspace.
+Mirage extensions are zero-build **CommonJS** modules that execute directly in Node/Electron with full access to the public `AppContext` API (`mirage.d.ts`).
 
----
-
-## Install
-
-1. Download the latest `.dmg` from the [Releases](../../releases) page.
-2. Drag **Mirage Editor** to Applications.
-3. Mirage is not yet notarized. If macOS blocks the first launch, go to **System Settings → Privacy & Security → Open Anyway**.
-4. Open a folder as your vault. Mirage creates a `.mirage-editor/` folder inside it for settings.
-
-Releases are macOS builds. The codebase also targets Windows and Linux, but macOS is the current supported platform.
+- **Local Extensions**: Create personal extensions in `.mirage-editor/extensions/local/<id>/` containing a `manifest.json`, `main.js`, and optional `styles.css`. Changes hot-reload instantly without restarting the app.
+- **Community Catalog**: Browse, search (SQLite FTS5), and install verified extensions from the central community repository (`VenturaNotes/mirage-editor-extensions`) with SHA-256 hash enforcement.
+- **AI Security Audits**: Inspect any community extension before installing using an integrated Gemini-powered security audit that checks for exfiltration, network requests, or unauthorized disk access.
+- **Fork to Local**: Fork any community extension into your `local/` directory with a single click, allowing you to freely modify its code without risk of upstream updates overwriting your changes.
+- **Extension Workbench**: A dedicated right-sidebar tool to:
+  - Bundle extension files with SDK documentation into LLM prompts for ChatGPT, Claude, or Google AI Studio.
+  - Apply clipboard patch blocks (`<<<< SEARCH / ==== / >>>> END`) directly with syntax validation.
+  - Maintain automatic snapshot history with visual diffs and one-click rollbacks.
+  - Publish extensions to GitHub with automated SemVer recommendation, release asset generation, and pull request dispatch.
 
 ---
 
@@ -97,65 +117,105 @@ Releases are macOS builds. The codebase also targets Windows and Linux, but macO
 
 | Shortcut | Action |
 | :--- | :--- |
-| `Cmd+P` | Command Palette (recent commands first) |
-| `Cmd+O` | Quick Switcher |
-| `Cmd+Shift+F` | Search the whole vault |
-| `Cmd+Opt+←/→` | Previous / next tab |
-| `Cmd+Shift+T` | Reopen closed tab (with web history) |
-| `Cmd+L` | Focus address bar |
-| `Alt+M` | Show / hide VaporNote |
-| `Cmd+Shift+G` / `Cmd+Shift+A` | Goals Graph / Agenda |
+| `Cmd+P` | Command Palette (MRU command history) |
+| `Cmd+O` | Quick Switcher (open note or search by prefix) |
+| `Cmd+Shift+F` | Global Vault Search |
+| `Cmd+Shift+H` | Heading Switcher (jump to section in active note) |
+| `Cmd+E` | Toggle Editor Mode (Live Preview / Source) |
+| `Cmd+T` | Open New Tab (Home Launchpad) |
+| `Cmd+W` | Close Active Tab |
+| `Cmd+Shift+T` | Reopen Closed Tab (restores web/file history) |
+| `Cmd+Opt+←` / `Cmd+Opt+→` | Previous / Next Tab |
+| `Cmd+[` / `Cmd+]` | Navigate Back / Forward in Tab History |
+| `Cmd+L` | Focus Web Address Bar |
+| `Cmd+Shift+S` | Smart Web Search |
+| `Cmd+F` | Find in Document / Page |
+| `Alt+M` | Minimize / Restore VaporNote |
+| `Alt+F` | Toggle VaporNote Fullscreen |
+| `Alt+D` | Toggle PDF Chalkboard Dark Mode |
+| `Cmd+Shift+G` | Open Goals Graph |
+| `Cmd+Shift+A` | Open Agenda Calendar |
+| `Cmd+Shift+L` | Open Task Board & List View |
+| `Cmd+Shift+P` | Switch Workspace Space |
+| `Cmd+\` | Toggle Left Sidebar |
+| `Cmd+Shift+\` | Toggle Right Sidebar (Extensions Workbench & AI Planner) |
+| `Cmd+,` | Open Settings |
 
-Every shortcut can be rebound in **Settings → Hotkeys**.
+*Note: On Windows and Linux, `Cmd` corresponds to `Ctrl` (and `Opt` corresponds to `Alt`). Every keybinding can be rebound in **Settings → Hotkeys**.*
 
 ---
 
 ## Architecture
 
-Mirage keeps untrusted web content, heavy PDFs, and the terminal out of the main UI thread by giving each its own Electron `WebContentsView`, coordinated from the main process.
+Mirage isolates heavy web rendering, complex PDF layout engines, and native terminal sessions from the main UI thread by assigning each a dedicated Electron `WebContentsView`, orchestrated by the main process.
 
 ```
-┌──────────────────────────────────────────────────────────────┐
-│                    ELECTRON MAIN PROCESS                     │
-│   Window manager · IPC hub · PTY sessions · CalDAV · menus   │
-└──────┬───────────────┬────────────────┬───────────────┬──────┘
-       │               │                │               │
-┌──────▼──────┐ ┌──────▼──────┐ ┌───────▼───────┐ ┌─────▼──────┐
-│ Main        │ │ Overlay     │ │ Workspace     │ │ VaporNote  │
-│ renderer    │ │ stages      │ │ web & PDF     │ │ stage      │
-│ · Vault     │ │ · Modals    │ │ views         │ │ · Web &    │
-│ · Metadata  │ │ · Toasts    │ │ (sandboxed,   │ │   PDF      │
-│   cache     │ │             │ │  partitioned) │ │   views    │
-│ · CodeMirror│ │             │ │               │ │            │
-└─────────────┘ └─────────────┘ └───────────────┘ └────────────┘
+┌────────────────────────────────────────────────────────────────────────┐
+│                         ELECTRON MAIN PROCESS                          │
+│   Window Management · PTY Processes · CalDAV Sync · Native Menus/IPC   │
+└─────────┬───────────────┬──────────────────────┬───────────────┬───────┘
+          │               │                      │               │
+┌─────────▼─────┐ ┌───────▼────────┐ ┌───────────▼─────────┐ ┌───▼───────┐
+│ Main Renderer │ │ Overlay Stages │ │ Workspace Views     │ │ VaporNote │
+│ · Vault       │ │ · Modals       │ │ · Sandboxed WebViews│ │ Stage     │
+│ · Cache       │ │ · Toasts       │ │ · PDF.js Renderers  │ │ · Web &   │
+│ · CodeMirror 6│ │                │ │   (Independent      │ │   PDF     │
+│ · Extensions  │ │                │ │    Processes)       │ │   Views   │
+└───────────────┘ └────────────────┘ └─────────────────────┘ └───────────┘
 ```
 
-### Engineering notes
+### Engineering Principles
 
-Technical decisions under the hood.
+- **Zero-DOM WebViews**: Web and PDF tabs run as native `WebContentsView`s. When tabs close, their underlying processes are destroyed immediately, returning memory to the OS.
+- **Input & Keyboard Router**: The main process coordinates focus between CodeMirror, web views, PDF viewports, and floating stages to ensure hotkeys like `Cmd+W` or navigation chords trigger reliably regardless of which surface is focused.
+- **O(1) Metadata Resolution**: Fast exact-path and basename indexes resolve wikilinks instantly. Missing links use negative caching to avoid redundant filesystem checks.
+- **Atomic File Operations**: Vault configuration and state updates are written through temporary files and atomic renames to prevent corruption during unexpected shutdowns.
+- **Collision Auto-Disambiguation**: Creating a note that shares a basename with another file triggers automatic link rewriting across citing documents to guarantee reference integrity.
+- **Non-Blocking Indexing**: Two-phase stat scanning and asynchronous chunking keep memory overhead low and prevent UI stutter during initial vault indexing.
+- **Layout-Aware Input Normalization**: Keyboard handling resolves physical scan codes against software layout maps (e.g. Dvorak, Colemak, AZERTY) so custom shortcuts remain consistent.
 
-- **Isolated web views.** Web and PDF tabs run as native `WebContentsView`s in their own processes, the approach Electron recommends over the `<webview>` tag. Views are explicitly destroyed on close, so memory returns to the system.
-- **Keyboard handoff.** Embedded pages can swallow keystrokes, so Mirage intercepts keys in the main process and hands focus between web, PDF, and note panes. Shortcuts behave the same everywhere.
-- **Fast link resolution.** Exact-path and basename indexes give O(1) lookups. Missing links are negatively cached, and duplicate note names resolve by directory proximity.
-- **Safe renames on collision.** Creating a note whose name already exists elsewhere automatically rewrites existing references to path-qualified links, so backlinks never misroute.
-- **Non-blocking startup.** Two-phase stat scanning and chunked async cache loading keep cold starts fast and the UI responsive, even in large vaults.
-- **Streaming backlink indexing.** PDF citation indexing runs in small background batches with per-tab cancellation to hold a smooth frame rate.
-- **Layout-aware shortcuts.** A chord normalizer handles macOS and Windows/Linux modifiers, shifted symbols, and software layouts like Dvorak and Colemak, and warns on conflicts.
-- **Watcher-loop protection.** The vault's file watcher ignores the app's own recent writes, so saving never retriggers itself.
-- **Automated tests.** Unit tests include source-invariant checks that guard critical function signatures and IPC channels.
+---
+
+## Installation
+
+1. Download the latest release from the [Releases](../../releases) page.
+2. Drag **Mirage Editor** to your Applications folder.
+3. *Note on macOS Gatekeeper*: Mirage is currently in early alpha. If macOS flags the app upon first launch, right-click the app icon and select **Open**, or navigate to **System Settings → Privacy & Security** and click **Open Anyway**.
+4. Select or create an empty directory to serve as your vault. Mirage will initialize a `.mirage-editor/` folder inside it for vault configuration and extensions.
+
+---
+
+## Mirage Cloud (Coming Soon)
+
+Mirage Editor's desktop workstation remains **100% local-first and free forever**. 
+
+I am actively developing **Mirage Cloud**, an optional edge backend powered by Cloudflare infrastructure (Workers, SQLite Durable Objects, D1, and R2) offering:
+- **Zero-Knowledge End-to-End Encrypted Sync** across devices.
+- **Real-Time Collaboration** on shared folders and documents.
+- **AirSketch Anywhere Relay** for drawing over cellular or external Wi-Fi networks.
+- **One-Click Static Publishing** to edge-hosted custom domains.
 
 ---
 
 ## Built With
 
-Electron · TypeScript · CodeMirror 6 · `node-pty` + xterm.js · PDF.js · KaTeX · chokidar · esbuild · Vitest
+- **Shell**: [Electron](https://www.electronjs.org/)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Editor**: [CodeMirror 6](https://codemirror.net/)
+- **Terminal**: [node-pty](https://github.com/microsoft/node-pty) & [xterm.js](https://xtermjs.org/)
+- **PDF Engine**: [PDF.js](https://mozilla.github.io/pdf.js/)
+- **Typography & Math**: [KaTeX](https://katex.org/)
+- **Filesystem**: [chokidar](https://github.com/paulmillr/chokidar)
+- **Bundler & Testing**: [esbuild](https://esbuild.github.io/) & [Vitest](https://vitest.dev/)
 
 ---
 
-## Status
+## Status & Contributing
 
-Mirage is in **alpha**. Core features are stable and releases ship frequently, but expect some rough edges. Bug reports and feedback are welcome via [Issues](../../issues).
+Mirage Editor is in **alpha**. Core features are robust and releases ship frequently. Bug reports, feature suggestions, and questions are welcome via [GitHub Issues](../../issues).
 
-## About
+The community extension repository is hosted separately at [VenturaNotes/mirage-editor-extensions](https://github.com/VenturaNotes/mirage-editor-extensions).
 
-Mirage Editor is a solo project by Julian Ventura.
+## Author
+
+Mirage Editor is designed and engineered by **Julian Ventura**.
