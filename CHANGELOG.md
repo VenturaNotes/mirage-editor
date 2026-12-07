@@ -1,3 +1,33 @@
+## 0.1.0-alpha.61 - 2026-12-07
+
+### New Features
+
+- **Editor Context Menu**:
+  - **Right-Click Text Editing**: You can now right-click anywhere in the Markdown editor to access standard editing commands, including Cut, Copy, Paste, and Select All.
+  - **Clipboard Image Pasting**: Pasting an image via the context menu automatically saves the screenshot directly to your vault's attachment folder and inserts the corresponding Markdown embed link (`![[...]`).
+  - **Widget & Input Support**: Context menus seamlessly adapt when right-clicking inside properties cards, table widgets, and nested form inputs while preserving your current selection and cursor position.
+
+- **VaporNote Image Context Menu**:
+  - **Copy Image to Clipboard**: Right-clicking an image tab in VaporNote now offers a convenient option to copy the image directly to your system clipboard.
+
+### Improvements
+
+- **System Clipboard Integration**:
+  - **Native Format Preservation**: Copying images to the clipboard on macOS now preserves their original format (such as PNG, JPEG, GIF, and HEIC) instead of forcing conversion to uncompressed TIFF.
+  - **Cross-Platform Reliability**: Enhanced clipboard operations across macOS, Windows, and Linux (with native support for both Wayland and X11) ensure faster, fail-safe copying of both images and rich text.
+
+- **Attachment & Image Linking**:
+  - **Automatic Folder Detection**: Live Preview and VaporNote now automatically locate images stored across common asset subdirectories (such as `Attachments`, `assets`, `images`, or note-relative folders) without requiring absolute paths.
+  - **URL-Encoded Filename Handling**: Images containing spaces or encoded characters (such as `%20`) in their filenames now resolve and render reliably.
+
+- **Extension Ecosystem**:
+  - **Instant Submodule Hot-Reloading**: Reloading an extension now clears nested module caches instantly, allowing extension developers to test code and UI changes across submodules without restarting the application.
+
+### Fixes
+
+- **Context Menu Window Targeting**:
+  - **Multi-Window Reliability**: Resolved an issue where right-clicking images inside floating or OS-wide VaporNote panels could fail to display the context menu.
+
 ## 0.1.0-alpha.60 - 2026-12-06
 
 ### New Features
