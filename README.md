@@ -13,8 +13,6 @@ Mirage is a unified research environment. Instead of context-switching between a
 
 Your work is stored as plain files in a folder you control. Notes are standard Markdown, diagrams and drawings are vector SVG, and workspace settings are JSON. There are no proprietary databases and zero vendor lock-in.
 
----
-
 ## Highlights
 
 | Feature | Description |
@@ -30,8 +28,6 @@ Your work is stored as plain files in a folder you control. Notes are standard M
 | **Per-Note Encryption** | Client-side AES-256-GCM encryption for sensitive `.mdenc` notes; plaintext is held strictly in memory and never touches disk. |
 | **AirSketch Tablet Pad** | Low-latency stylus sketchpad for iPad and tablets with palm rejection and shape tools; syncs live into vector SVGs in your notes. |
 | **Extensible Ecosystem** | Zero-build local extensions with hot reload, a right-sidebar AI Workbench with rollback history, and a verified community catalog. |
-
----
 
 ## Feature Tour
 
@@ -111,8 +107,6 @@ Mirage extensions are zero-build **CommonJS** modules that execute directly in N
   - Maintain automatic snapshot history with visual diffs and one-click rollbacks.
   - Publish extensions to GitHub with automated SemVer recommendation, release asset generation, and pull request dispatch.
 
----
-
 ## Essential Shortcuts
 
 | Shortcut | Action |
@@ -143,8 +137,6 @@ Mirage extensions are zero-build **CommonJS** modules that execute directly in N
 
 *Note: On Windows and Linux, `Cmd` corresponds to `Ctrl` (and `Opt` corresponds to `Alt`). Every keybinding can be rebound in **Settings → Hotkeys**.*
 
----
-
 ## Architecture
 
 Mirage isolates heavy web rendering, complex PDF layout engines, and native terminal sessions from the main UI thread by assigning each a dedicated Electron `WebContentsView`, orchestrated by the main process.
@@ -174,16 +166,12 @@ Mirage isolates heavy web rendering, complex PDF layout engines, and native term
 - **Non-Blocking Indexing**: Two-phase stat scanning and asynchronous chunking keep memory overhead low and prevent UI stutter during initial vault indexing.
 - **Layout-Aware Input Normalization**: Keyboard handling resolves physical scan codes against software layout maps (e.g. Dvorak, Colemak, AZERTY) so custom shortcuts remain consistent.
 
----
-
 ## Installation
 
 1. Download the latest release from the [Releases](../../releases) page.
 2. Drag **Mirage Editor** to your Applications folder.
 3. *Note on macOS Gatekeeper*: Mirage is currently in early alpha. If macOS flags the app upon first launch, right-click the app icon and select **Open**, or navigate to **System Settings → Privacy & Security** and click **Open Anyway**.
 4. Select or create an empty directory to serve as your vault. Mirage will initialize a `.mirage-editor/` folder inside it for vault configuration and extensions.
-
----
 
 ## Mirage Cloud (Coming Soon)
 
@@ -195,8 +183,6 @@ I am actively developing **Mirage Cloud**, an optional edge backend powered by C
 - **AirSketch Anywhere Relay** for drawing over cellular or external Wi-Fi networks.
 - **One-Click Static Publishing** to edge-hosted custom domains.
 
----
-
 ## Built With
 
 - **Shell**: [Electron](https://www.electronjs.org/)
@@ -207,8 +193,6 @@ I am actively developing **Mirage Cloud**, an optional edge backend powered by C
 - **Typography & Math**: [KaTeX](https://katex.org/)
 - **Filesystem**: [chokidar](https://github.com/paulmillr/chokidar)
 - **Bundler & Testing**: [esbuild](https://esbuild.github.io/) & [Vitest](https://vitest.dev/)
-
----
 
 ## Status & Contributing
 
