@@ -1,3 +1,24 @@
+## 0.1.0-alpha.63 - 2026-12-07
+
+### New Features
+
+- **VaporNote Workflow Expansion**:
+  - **Heading Quick Switcher in VaporNote**: You can now open the heading switcher directly while working in VaporNote to quickly filter and jump between sections of your active note.
+  - **Task Archiving in VaporNote**: The Task Archiver now detects and operates on the active VaporNote window, archiving completed tasks directly from your live buffer while preserving your scroll position and tab state.
+
+### Improvements
+
+- **Quick Switcher & Heading Navigation**:
+  - **Natural Reading Alignment**: Jumping to a heading now positions the target line at the top quarter (25%) of the viewport rather than centering it, ensuring more of the section's content remains visible immediately.
+  - **Accurate Heading Detection**: Heading extraction now intelligently ignores commented lines inside YAML frontmatter as well as markdown code blocks (` ``` ` and `~~~`).
+  - **Smart Cursor Hover Suppression**: Typing or navigating search results using the keyboard will no longer have the active selection hijacked by a resting mouse cursor. Mouse hover styles only engage upon genuine pointer movement.
+  - **Visual & Interface Polish**: Refined modal styling separates subtle mouse hovers from focused selections, and removed redundant header icons in the heading switcher for a cleaner layout.
+
+### Fixes
+
+- **Live Preview Editor**:
+  - **Graceful Empty Wikilink Handling**: Typing incomplete or empty wikilinks (such as `[[]]` or `[[|]]`) no longer collapses them into broken replacement widgets. Brackets remain visible and subtly dimmed until a valid note target or alias is entered.
+
 ## 0.1.0-alpha.62 - 2026-12-07
 
 ### New Features
