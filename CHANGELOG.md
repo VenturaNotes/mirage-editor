@@ -1,3 +1,33 @@
+## 0.1.0-alpha.64 - 2026-12-08
+
+### New Features
+
+- **Progress Planner in VaporNote**:
+  - **Embedded Planner Tabs**: You can now open the Goals Graph, Task Board & List, and Agenda views directly inside your floating VaporNote window alongside notes, PDFs, images, and web pages.
+  - **Context-Aware Shortcuts**: Pressing `Cmd+Shift+G` (Goals Graph), `Cmd+Shift+L` (Task Board & List), or `Cmd+Shift+A` (Agenda) while focused on VaporNote will now open the view inside VaporNote rather than pulling you away to the main application window.
+  - **Live Two-Way Sync**: Check off tasks, adjust priority impacts, edit markdown content, or run iCloud calendar syncs directly from VaporNote tabs, with all changes instantly reflected across your vault and main workspace.
+
+### Improvements
+
+- **Agenda Calendar View**:
+  - **Smart Multi-Line Text Clamping**: Week calendar cards now dynamically calculate the exact number of full lines that fit their scheduled duration, cleanly truncating text with an ellipsis rather than cutting off letters mid-line at the card border.
+  - **Refined Event Card Headers**: Multi-line events now feature a tidy, dedicated top header displaying the time range and calendar indicators, allowing event titles to wrap comfortably underneath.
+  - **Detailed Event Tooltips**: Hovering over any week calendar card now shows an expanded tooltip including calendar origin, full time range, title, and location details.
+
+- **VaporNote Workflow**:
+  - **Scroll Position Memory**: Switching back and forth between custom tabs in VaporNote now preserves your exact scroll position across calendar grids, task boards, and goal trees.
+  - **Adaptive Compact Layouts**: Planner sidebars, headers, and navigation bars now dynamically wrap and scale down to fit comfortably within compact or floating window dimensions.
+  - **Distinct Tab Icons & Navigation**: Custom planner tabs feature dedicated icons and fully integrate with tab history, recent tab restores, and vault switching.
+
+### Fixes
+
+- **Agenda View**:
+  - **Text Truncation Glitches**: Fixed visual issues where multi-line event titles in the week view could get cut in half horizontally along the bottom border of the event box.
+
+- **VaporNote**:
+  - **Custom Tab Lifecycle**: Fixed an issue where closing custom planner tabs or switching vaults could leave background view instances active in memory.
+  - **Vault File Tracking**: Resolved a bug where deleting or renaming notes in the vault could inadvertently close or affect non-file custom tabs.
+
 ## 0.1.0-alpha.63 - 2026-12-07
 
 ### New Features
