@@ -1,3 +1,34 @@
+## 0.1.0-alpha.67 - 2026-12-09
+
+### New Features
+
+- **Window State & Position Persistence**:
+  - **Remember Window Size and Coordinates**: Mirage Editor now remembers your exact window dimensions, screen position, maximized state, and full-screen preferences between app launches and restarts.
+  - **Multi-Monitor Safe Restoration**: Saved window coordinates are automatically validated against connected displays, preventing windows from opening off-screen when disconnecting external monitors.
+
+- **VaporNote Task Scheduling**:
+  - **Assign Date & Time Support**: You can now run the date and time assignment workflow directly from within VaporNote notes.
+  - **Seamless Quick-Entry Modal**: Triggering the command from VaporNote launches a focused, lightweight modal to configure task dates, start/end times, and recurrence rules, updating your active task line in-place without losing editor state.
+
+### Improvements
+
+- **Home & New Tab View**:
+  - **Streamlined Tools Grid**: Cleaned up the Home view by removing legacy pinned shortcut slots and section headers, providing a cleaner, more focused layout centered on your core productivity tools.
+  - **Context-Aware Calendar Launch**: Left-clicking the Calendar tile now seamlessly swaps the active New Tab with your Agenda calendar view.
+  - **Background Tab Opening**: Holding `Cmd` / `Ctrl` or middle-clicking the Calendar tile opens your Agenda in an adjacent background tab without interrupting your current workspace.
+
+- **Date & Time Picker**:
+  - **Dark Mode Styling**: Refined the appearance and hover states of native calendar and clock picker icons for better visibility across dark themes.
+  - **Instant Modal Launch**: Date and time controls are now prewarmed in the background to ensure zero lag when opening the scheduling dialog.
+  - **Automatic Focus Restoration**: VaporNote and main workspace editors now automatically regain cursor focus when dismissing or applying scheduling changes.
+
+### Fixes
+
+- **Navigation & Workflow**:
+  - **Calendar Shortcut Reliability**: Fixed an issue where the Calendar tile could unintentionally trigger workspace switching instead of launching the Progress Planner Agenda.
+  - **Modal Surface Glitches**: Fixed an issue where the standalone scheduling modal could prematurely dismiss when transitioning focus between VaporNote and workspace windows.
+  - **Relaunch State Retention**: Resolved a bug where window sizing and maximized states were lost after restarting or relaunching the application.
+
 ## 0.1.0-alpha.66 - 2026-12-09
 
 ### New Features
