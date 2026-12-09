@@ -1,3 +1,40 @@
+## 0.1.0-alpha.66 - 2026-12-09
+
+### New Features
+
+- **Progress Planner Dashboard**:
+  - **Delete Saved Goal Containers**: Easily remove existing goal filter containers directly from the saved containers dropdown in the dashboard settings panel.
+  - **Native Modal Dialogs**: Replacing raw system popups, saving goal containers now uses Mirage's native modal prompt for a unified look and feel.
+
+### Improvements
+
+- **PDF Viewer & Anchors**:
+  - **Fluid Pinch-to-Zoom**: Pinch gestures on trackpads are now coalesced into single animation frame updates, eliminating stutter and delivering smooth, responsive zooming.
+  - **Memory & GPU Optimizations**: Reduced peak canvas memory usage by limiting cached page canvases, purging offscreen text and annotation layers, and introducing CSS layout containment on pages.
+  - **Retina Display Scaling**: High-DPI canvas rendering is intelligently capped at 2x pixel density to avoid excessive memory consumption on ultra-high-resolution displays.
+  - **Faster Anchor Indexing**: Finding PDF references now relies directly on resolved backlinks, loading only notes that link to the current PDF instead of scanning unrelated vault documents.
+  - **Drawer Alias Search**: The PDF drawer filter now searches note aliases alongside titles, snippets, and page numbers.
+  - **Custom Themed Scrollbars**: The PDF reading container now features native-styled, theme-adaptive scrollbars.
+
+- **System Performance & Power Efficiency**:
+  - **Background Throttling**: Background views, PDF stages, modals, and previews now throttle background JavaScript execution when unfocused, conserving laptop battery life and system CPU.
+  - **Flicker-Free Tab Switching**: Tab activation now updates bounds without repeatedly re-stacking views, eliminating micro-flashes when switching between web and PDF views.
+  - **Deduplicated File Watcher Bursts**: Rapid-fire document saves and cache updates are batched together, preventing redundant task recalculations while actively typing.
+  - **Gated VaporNote Syncing**: Progress Planner updates now check if VaporNote is open before transmitting sync payloads, saving background processing time.
+
+### Fixes
+
+- **Progress Planner & Sidebar**:
+  - **Sidebar Resource Leaks**: Properly cleans up AI planner DAG graphs and panel listeners when closing or switching tabs in the right sidebar.
+  - **Agenda Popover Cleanup**: Fixed an issue where dismissing the agenda filter dropdown left orphan event listeners on the window.
+  - **Active Task Unregistration**: Resolved an issue where closing or switching active tasks could retain lingering vault file change listeners.
+  - **AI Task Parsing**: Fixed a bug where suggested tasks were occasionally omitted when parsing planner responses with unclosed content blocks.
+  - **Audio Hardware Release**: Reminder chime audio contexts are now cleanly terminated as soon as playback finishes, avoiding hanging audio resources.
+
+- **Window & Overlay Management**:
+  - **Modal & Toast Stacking**: Corrected visibility tracking so hidden notification and modal stages do not unexpectedly layer over active workspace views.
+  - **PDF Bridge Lifecycle**: Cleaned up internal IPC listeners when switching vaults to prevent duplicate PDF events from stacking up.
+
 ## 0.1.0-alpha.65 - 2026-12-09
 
 ### New Features
