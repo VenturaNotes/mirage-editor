@@ -1,3 +1,39 @@
+## 0.1.0-alpha.65 - 2026-12-09
+
+### New Features
+
+- **Code Block Auto-Closing**:
+  - **Automatic Triple Backticks**: Typing the third backtick (`` ` ``) on an empty or indented line now automatically creates the closing code fence on the line below and places your cursor ready for typing a language tag.
+  - **List-Aware Indentation**: Auto-closing preserves leading indentation inside lists and task items, keeping nested code blocks properly aligned.
+  - **Context-Sensitive Triggers**: Auto-closing intelligently disables itself inside existing code blocks or YAML frontmatter to prevent unwanted extra syntax while editing.
+
+- **Multi-Line Math Block Support**:
+  - **Full Multi-Line KaTeX Rendering**: Block equations wrapped in `$$` across multiple lines (including complex environments like `\begin{aligned}...\end{aligned}`) now render directly in Live Preview mode.
+  - **Inline Math Syntax Highlighting**: When your cursor is placed inside math formulas or when text selections overlap math segments, the raw LaTeX syntax reveals with dedicated color-coded styling for delimiters, commands, variables, numbers, and operators.
+
+### Improvements
+
+- **Editor Scroll & Breathing Room**:
+  - **Dynamic Bottom Padding**: The editor scroller now dynamically provisions bottom padding (scaling up to 50% of the viewport height), allowing you to comfortably scroll the last lines of a note to eye level.
+  - **Compact Pane Compatibility**: Bottom padding smoothly adapts across split views and VaporNote quick-capture windows.
+
+- **Heading Spacing & Layout Consistency**:
+  - **Refined Heading Margins**: Heading heights and vertical padding have been tuned for tighter, more proportional spacing between sections.
+  - **Smooth Heading Navigation**: Jumping to headings via the Quick Switcher or outline maintains exact alignment without jumping or layout recalculation jitter.
+
+- **Nested Code Block Handling**:
+  - **List & Checkbox Code Blocks**: Code fences nested under task items, bullet points, and numbered lists now reliably retain their indentation guides, fold targets, and language badges.
+  - **Nested Fence Depth Tracking**: Quick Switcher heading extraction and Live Preview syntax parsers now accurately track nested and differently indented code fences without confusing inner blocks with closing tags.
+
+### Fixes
+
+- **Scroll-Into-View for Replaced Blocks**:
+  - **Bottom Table & Math Visibility**: Fixed an issue where navigating or jumping to the end of a document containing a rendered table or multi-line math block failed to scroll the bottom of the widget into view.
+  - **Native Scroll Anchoring Jitter**: Disabled aggressive browser scroll-anchoring behavior that could cause unexpected editor jumpiness during fast scrolling or typing.
+
+- **Currency vs. Inline Math Disambiguation**:
+  - **False Math Parsing**: Fixed a bug where regular currency expressions containing multiple dollar signs (e.g., `$5 and $10`) were mistakenly parsed and collapsed as inline math expressions.
+
 ## 0.1.0-alpha.64 - 2026-12-08
 
 ### New Features
