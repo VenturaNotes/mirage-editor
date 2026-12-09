@@ -1,3 +1,29 @@
+## 0.1.0-alpha.68 - 2026-12-09
+
+### New Features
+
+- **VaporNote Interactive New Tab & Search**:
+  - **Embedded Search Dashboard**: Replaced the static "No Open Tabs" placeholder in VaporNote with an interactive search view matching the main workspace experience.
+  - **Notes & Web Search Modes**: Instantly search vault notes or query the web using your configured search engine, with seamless `Tab`-key switching between modes.
+  - **Quick Note Creation**: Typing a note title that doesn't yet exist and pressing Enter automatically creates and opens the new markdown note in your vault.
+  - **Dedicated New Tab Button & Shortcut**: Added an inline `+` button to the VaporNote tab bar alongside standard `Cmd+T` / `Ctrl+T` hotkey support for opening new tabs.
+
+- **Workspace Navigation History**:
+  - **Back Navigation to New Tab**: Opening a note, web page, or PDF from a blank or New Tab search view now preserves the search view in your tab history, letting you navigate backward to return to your search.
+
+### Improvements
+
+- **Tab Bar Layout**:
+  - **Adjacent New Tab Button**: Updated the workspace tab bar sizing so the `+` button rests directly next to your last open tab for a tighter, browser-native feel, while keeping the sidebar toggle neatly pinned to the edge.
+
+- **Editor & Live Preview**:
+  - **List Item Token Wrapping**: Long unbreakable words, hashes, and URLs positioned directly after bullet markers, numbered lists, or task checkboxes now wrap cleanly without overflowing line boundaries or breaking editor alignment.
+
+### Fixes
+
+- **VaporNote Shortcut Handling**:
+  - **Focused Window Tab Creation**: Pressing `Cmd+T` or `Ctrl+T` while VaporNote is active now reliably opens a new tab inside VaporNote rather than inadvertently spawning a tab in the background main workspace.
+
 ## 0.1.0-alpha.67 - 2026-12-09
 
 ### New Features
