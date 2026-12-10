@@ -1,3 +1,32 @@
+## 0.1.0-alpha.70 - 2026-12-10
+
+### New Features
+
+- **In-Card Extension Settings**:
+  - **Quick-Access Settings Gear**: Installed extension cards now feature a dedicated settings gear button, allowing you to jump straight into configuring an extension without searching through menus.
+  - **Contextual Gear States**: The settings button intelligently indicates status at a glance—active when customizable settings are available, dimmed with descriptive tooltips when an extension exposes no settings, or disabled when the extension is turned off.
+  - **Seamless Navigation**: An integrated "Back to Installed" bar lets you exit extension configuration views effortlessly while preserving your previous scroll position in your installed list.
+
+### Improvements
+
+- **Dedicated Code File Styling & Alignment**:
+  - **Full-Width Code Layout**: Viewing and editing raw code files (`.js`, `.ts`, `.json`, `.css`, etc.) now uses an optimized code-mode layout, removing document-style centered reading margins and excessive vertical padding.
+  - **Crisp Monospace Typography & Gutters**: Code files now feature consistent monospace font scaling, refined 1.5 line height, and right-aligned line numbers that cleanly match the editor text.
+  - **VaporNote Code Isolation**: Source files opened in VaporNote mode now maintain full-width code formatting rather than inheriting standard note padding.
+
+- **Extension Security & Integrity**:
+  - **Multi-File Checksum Verification**: Every asset belonging to a remote extension is now strictly validated against catalog-verified SHA-256 hashes prior to installation to ensure code integrity.
+  - **Repository Path Guarding**: Added strict verification for extension repository slugs to prevent malicious path traversal and ensure assets originate only from verified release builds.
+
+- **Decluttered Settings & Explore Catalog**:
+  - **Cleaner Settings Sidebar**: Removed the nested, overflowing extensions tree from the Settings modal navigation, keeping the sidebar streamlined and focused on core categories.
+  - **Refined Marketplace Discovery**: Simplified the Explore catalog to focus on verified releases, clean alphabetical browsing, and recent updates.
+
+### Fixes
+
+- **Tab Switching Layout Sync**:
+  - **Instant Layout Re-measurement**: Resolved an issue where switching back to background tabs could leave CodeMirror line numbers, scrollbars, or gutter measurements slightly displaced until interacted with.
+
 ## 0.1.0-alpha.69 - 2026-12-10
 
 ### Improvements
