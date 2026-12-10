@@ -1,3 +1,19 @@
+## 0.1.0-alpha.69 - 2026-12-10
+
+### Improvements
+
+- **Extension Customization & AI Patching**:
+  - **Resilient Multi-Tier Code Matching**: Automated extension edits now smoothly tolerate minor variations in indentation, whitespace, and backslash escaping (such as in regexes and template strings), drastically reducing failed patch applications.
+  - **Intelligent Drift Recovery**: Larger code modifications now use smart fuzzy alignment, allowing updates to apply reliably even if minor line drifts occur between the proposed edit and your file.
+  - **Detailed Divergence Diagnostics**: If an extension modification cannot be safely applied, Mirage now explains exactly which line diverged from the expected content, making it easier to diagnose and adjust edits.
+  - **Standardized Conflict Syntax**: Adopted standard conflict-marker syntax (`<<<<<<< SEARCH` / `=======` / `>>>>>>> REPLACE`) for more predictable, robust patch generation.
+
+### Fixes
+
+- **Extension Modification**:
+  - **File Creation Validation**: Prevented search-and-replace operations from attempting to modify non-existent files, ensuring new files are cleanly created from scratch.
+  - **Ambiguous Match Safeguards**: Enhanced safety checks to immediately detect and reject edits that match multiple locations in a file, preventing accidental changes to the wrong code blocks.
+
 ## 0.1.0-alpha.68 - 2026-12-09
 
 ### New Features
