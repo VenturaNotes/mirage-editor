@@ -1,3 +1,36 @@
+## 0.1.0-alpha.71 - 2026-12-11
+
+### New Features
+
+- **System Terminal Capability Badges**:
+  - **Clearer Extension Transparency**: Extensions that use system terminal commands or VM scripts now display an amber **`Uses System Terminal`** badge on both **Explore Catalog** and **Installed** extension cards.
+  - **Automatic Disclosure on Publish**: When publishing a local extension to the community registry, Mirage Editor automatically detects system terminal or VM usage and includes the disclosure so advanced integrations (like CLI or Git tools) remain supported while keeping users informed.
+
+### Improvements
+
+- **Account & Credential Security**:
+  - **OS Keychain Encryption for GitHub Auth**: GitHub OAuth tokens used for extension publishing are now encrypted via your operating system's credential storage and kept outside your vault folder. Any legacy tokens previously stored in vault configuration files are automatically migrated and removed.
+  - **Author Namespace Protection**: Publishing now binds your GitHub account's immutable numeric user ID to your extension namespace, protecting published community extensions from username-reuse takeovers.
+
+- **Extension Installation, Overlays & Registry Safeguards**:
+  - **Pre-Download Safety & Size Limits**: Remote extension installations now validate extension IDs and check the security blocklist before downloading any files, verify `manifest.json` identity fields, and enforce 5 MB per-file and 15 MB total package size caps.
+  - **Clean Updates**: Updating a community extension now removes outdated files from previous versions while preserving your saved extension settings (`data.json`).
+  - **Overlay Isolation**: Local extension overlays are confined to files inside your active vault and block unauthorized popups or external navigation away from the overlay.
+  - **Stronger Community Registry Screening**: Automated registry checks now block unsafe dynamic code evaluation patterns, remote `<script src>` tags in HTML assets, disallowed file types, version downgrades, and non-trivial code clones, while preserving support for rich metadata characters (such as `<mark>`).
+
+- **AI Security Audit & Settings Hardening**:
+  - **Expanded Audit Coverage**: The pre-install Gemini Security Audit now inspects extension HTML files alongside JavaScript files, includes a clear notice when large codebases are truncated in the preview, and clarifies its role as an informational heuristic summary.
+  - **Content Security Policy & UI Escaping**: Added Content Security Policy (CSP) protections across the main workspace, modal windows, and VaporNote, alongside full HTML escaping and URL sanitization for extension cards, settings controls, GitHub profiles, and audit reports.
+
+### Fixes
+
+- **Extension Settings & Lifecycle**:
+  - **Stale GitHub Auth State**: Fixed an issue where the Extensions settings view could continue showing a connected GitHub profile if the underlying token was no longer available.
+  - **Clean Extension Reloading on Install**: Ensured any previously loaded instance of an extension at the target folder is properly unloaded before writing updated files.
+  - **Slider & Numeric Setting Validation**: Improved handling of community extension slider values so non-numeric or missing values cleanly fall back to the setting's minimum value.
+- **CSP-Safe Logo Fallbacks**:
+  - **App & Welcome Screen Icons**: Replaced inline image error attributes with standard DOM event listeners so fallback SVG icons display reliably under strict Content Security Policy rules if the logo fails to load.
+
 ## 0.1.0-alpha.70 - 2026-12-10
 
 ### New Features
