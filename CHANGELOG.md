@@ -1,3 +1,16 @@
+## 0.1.0-alpha.73 - 2026-12-13
+
+### Improvements
+
+- **Extension Overlays & Modals**:
+  - **Inline Lifecycle Listeners**: Overlay views now accept `onMessage` and `onClose` callbacks directly in their configuration options, allowing extension UIs and custom popups to capture user interactions from the very first frame.
+
+### Fixes
+
+- **Extension Reliability & UI State**:
+  - **Early Event Buffering**: Fixed a startup timing issue where rapid messages or dismiss actions emitted during an overlay's initial load could be dropped before event handlers were registered. Early messages and close triggers are now safely buffered and replayed.
+  - **Resource & Memory Cleanup**: Ensured buffered message queues and listeners are cleaned up immediately if an overlay view is dismissed early or fails to initialize, preventing background leaks.
+
 ## 0.1.0-alpha.72 - 2026-12-12
 
 ### New Features
