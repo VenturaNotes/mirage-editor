@@ -1,3 +1,25 @@
+## 0.1.0-alpha.72 - 2026-12-12
+
+### New Features
+
+- **Bullet Lists in Table Cells**:
+  - **Native List Support**: You can now create bulleted lists directly inside table cells using `-`, `*`, or `+` separated by `<br>` tags, making it easy to build structured, scannable tables.
+  - **Multi-Level Indentation**: Nested bullet points are now supported within cells, allowing you to organize hierarchical information and sub-items cleanly.
+  - **Rich Inline Formatting**: Table list items seamlessly support full inline Markdown formatting, including bold, italics, tags, wikilinks, and external links.
+
+### Improvements
+
+- **Live Preview Backslash Escaping**:
+  - **Subtle Syntax Hiding**: Backslashes used to escape standard Markdown characters (such as `\+`, `\*`, and `\-`) are now hidden during reading for a cleaner, publication-ready preview.
+  - **Cursor-Aware Reveal**: Moving the cursor directly adjacent to an escaped character immediately reveals the backslash for precise and effortless editing.
+
+### Fixes
+
+- **Table Cell Formatting**:
+  - **Literal Escape Handling**: Escaped bullet characters (like `\-`, `\+`, or `\*`) inside table cells now render as literal plain text rather than accidentally generating bullet lists.
+  - **Escapes Within Inline Styles**: Fixed an issue where escaped formatting characters inside bold, italic, or strikethrough text could prematurely close or break the surrounding style.
+  - **Protected Delimiters**: Prevented `<br>` line break splitting inside inline code snippets and math blocks within table cells.
+
 ## 0.1.0-alpha.71 - 2026-12-11
 
 ### New Features
