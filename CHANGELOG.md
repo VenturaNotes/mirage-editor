@@ -1,3 +1,27 @@
+## 0.1.0-alpha.74 - 2026-12-13
+
+### New Features
+
+- **Extension Workbench**:
+  - **Searchable Extension Picker**: Replaced the native dropdown menu with a rich, two-line searchable popover to easily manage and switch between local extensions.
+  - **Live Search & Match Highlighting**: Type to instantly filter extensions by display name or extension ID, complete with highlighted keyword matches and result counters.
+  - **Recent Extensions & Full Keyboard Support**: Quickly access your four most recently used extensions at the top of the list, or navigate seamlessly using the keyboard (`↑`/`↓` to move, `Enter` to select, and `Esc` to dismiss).
+
+### Improvements
+
+- **Extension Security Auditor**:
+  - **Full-Source Analysis**: Dramatically increased the code audit limit to 450,000 characters, allowing thorough security reviews of complex, multi-file extensions without premature truncation.
+  - **Nuanced Permission Tiers**: Upgraded risk categorization to clearly differentiate legitimate, user-triggered actions (like confirmed file exports or terminal commands) as "Elevated Permissions" rather than falsely flagging them as malicious.
+  - **Clearer Security Reports**: Redesigned the audit dialog with a wider layout, custom scrollbars, and dedicated breakdowns for vault access, host filesystem scope, process spawning, and observed capabilities.
+
+- **Extension Media & Asset Capabilities**:
+  - **Expanded Content Support**: Broadened security policies across both the main editor and VaporNote to allow extensions to utilize local audio, video, custom fonts, frames, and background web workers while maintaining strict script protections.
+
+### Fixes
+
+- **Google AI Studio Workflow**:
+  - **Dedicated Workspace Tabs**: Resolved an issue where clicking "Bundle & Open Google AI Studio" would refocus an existing open tab, ensuring each bundle now opens in a fresh webview tab for parallel AI chat sessions.
+
 ## 0.1.0-alpha.73 - 2026-12-13
 
 ### Improvements
