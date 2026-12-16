@@ -1,3 +1,35 @@
+## 0.1.0-alpha.76 - 2026-12-16
+
+### New Features
+
+- **Adaptive File Path Breadcrumbs**:
+  - **Full Relative Path Visibility**: Editor headers across both the main workspace and VaporNote now display full relative folder paths rather than just the file name, with Markdown extensions cleanly omitted for a streamlined look.
+  - **Dynamic Folder Collapsing**: Long folder hierarchies automatically and gracefully collapse from the root down (e.g., `…/Folder/Note`) based on available pane width, keeping the active note name visible while subtly distinguishing directory paths.
+
+### Improvements
+
+- **Live Preview Markdown Tables**:
+  - **Fitted Table Sizing**: Rendered tables now wrap naturally to fit their content with standardized cell widths rather than stretching across the entire width of the note. Empty cells also maintain consistent row heights.
+  - **Header Row Reordering**: Drag-and-drop row reorganization now includes the header row, allowing you to freely promote or swap headers and rows with visual placement guides.
+  - **Streamlined Interface**: Removed floating edge handle buttons in favor of direct, clutter-free column and row drag zones.
+- **Code Block Navigation & Editing**:
+  - **Fluid Vertical Caret Movement**: Arrowing up or down through fenced code blocks now flows smoothly across code lines and fence boundaries without unexpectedly jumping out of the block.
+  - **macOS Line-End Shortcuts**: `Cmd-ArrowRight` and `Cmd-Shift-ArrowRight` within code blocks now reliably jump or select to the end of the active code line rather than leaping to the end of the code fence.
+- **VaporNote Experience**:
+  - **Tab Strip Scrolling & Mouse Wheel**: VaporNote tabs now feature a sleek, styled horizontal scrollbar and support mouse-wheel horizontal scrolling when tabs overflow.
+  - **Scrollbar & Edge Separation**: Tuned window resize borders and elevated scrollbar layering so the editor's vertical scrollbar is effortless to click and drag without interference from resize handles.
+- **Workspace UI Polish**:
+  - **Accent Scrollbars**: Horizontal tab bar scrollbars now adopt accent-colored indicators matching the workspace theme.
+
+### Fixes
+
+- **Table Boundary Editing**:
+  - **Safe Caret & Typing Boundaries**: Typing directly at the top or bottom of a rendered table now inserts text onto a new line, preventing accidental corruption of table rows or Markdown syntax.
+  - **Accidental Row Merging**: Pressing `Backspace` at the beginning of a line immediately below a table will no longer pull text into the table's pipe syntax.
+  - **Edge Click Targeting**: Clicking near the top or bottom boundaries of a table cleanly targets adjacent blank lines above or below the table.
+- **macOS Line Deletion (`Cmd-Backspace`)**:
+  - **Context-Aware Line Clearing**: Using `Cmd-Backspace` within code blocks deletes to the start of the current code line while respecting nested list indentation, wrapped prose, and YAML frontmatter boundaries.
+
 ## 0.1.0-alpha.75 - 2026-12-15
 
 ### New Features
