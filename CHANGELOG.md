@@ -1,3 +1,42 @@
+## 0.1.0-alpha.75 - 2026-12-15
+
+### New Features
+
+- **Interactive Table Reordering**:
+  - **Drag-and-Drop Columns and Rows**: Hover near the top or left edges of any Markdown table in Live Preview to reveal intuitive drag handles for reordering columns and rows.
+  - **Visual Drop Guides**: A blue indicator guide displays precisely where the moved column or row will land before releasing.
+  - **Edit State Preservation**: Reordering updates table data in place while preserving your active cell selection and caret position without losing edits.
+
+- **Insert Table Command**:
+  - **Quick Table Insertion**: Insert a structured 2×2 Markdown table anywhere in your document using the **Insert table** command from the Command Palette.
+  - **Context-Aware Placement**: Automatically formats spacing around existing paragraphs and prevents accidentally splitting existing tables or corrupting frontmatter.
+  - **Instant Cell Editing**: In Live Preview, inserting a table automatically places your cursor into the first header cell so you can start typing immediately.
+
+- **Add File Property Command**:
+  - **Streamlined Metadata Creation**: Quickly add YAML frontmatter to your notes using the new **Add file property** command.
+  - **Mode-Aware Experience**: Automatically opens and focuses the interactive property card form in Live Preview, or places the cursor cleanly between YAML fences when working in Source mode.
+
+- **Close Other Tabs Command**:
+  - **Clean Up Active Panes**: Run **Close Other Tabs** from the Command Palette to close every inactive tab in your current pane while keeping your active tab open and undisturbed.
+  - **Undo & Reopen Support**: Closed tabs (including web views with complete browsing histories) are recorded into tab history, allowing you to easily reopen them later.
+  - **VaporNote Support**: Works seamlessly across both main workspace panes and VaporNote windows.
+
+### Improvements
+
+- **Blockquote Live Preview & Styling**:
+  - **Refined Blockquote Visuals**: Blockquotes now display smooth accent border rails, rounded block corners, subtle background highlights, and clear visual guides for deeply nested quotes.
+  - **Dimmed Syntax Markers**: The `>` Markdown prefix fades out when navigating away from the line to provide a clean reading experience, reappearing instantly when your cursor returns.
+  - **Smart Enter Continuation**: Pressing Enter inside a blockquote automatically continues the quote at the current depth. Pressing Enter on an empty quote line steps out of nested levels or exits cleanly.
+  - **Embedded Lists & Tasks**: Full support for bullet lists, numbered sequences, and interactive task checkboxes inside blockquotes, with automatic continuation and indentation tracking.
+
+- **Editor Focus Handling**:
+  - **Inline Input Retention**: Re-focusing the editor window now respects active inline inputs inside property forms and table cells rather than resetting focus to the underlying document body.
+
+### Fixes
+
+- **Focus Retention on Tab Teardown**:
+  - **Prevented Window Glitches**: Fixed an issue where closing or destroying background web or PDF tabs could unintentionally pull focus away from your active editor.
+
 ## 0.1.0-alpha.74 - 2026-12-13
 
 ### New Features
