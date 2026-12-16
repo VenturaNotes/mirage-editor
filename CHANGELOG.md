@@ -1,3 +1,30 @@
+## 0.1.0-alpha.77 - 2026-12-16
+
+### New Features
+
+- **Tab Bar Scrolling & Custom Scrollbar**:
+  - **Draggable Tab Bar Scrollbar**: When tabs overflow the workspace leaf, a sleek custom scrollbar thumb now appears along the tab bar, letting you drag and glide across all open tabs without bulky native scrollbars.
+  - **Intuitive Wheel Navigation**: Scrolling vertically with your mouse wheel or trackpad over the tab bar now translates into smooth horizontal scrolling.
+
+- **Web Viewer & VaporNote Loading States**:
+  - **Live Page Reload Indicator**: The reload button in both the main workspace Web Viewer and VaporNote now spins continuously while a page is loading, providing clear visual status for active network requests.
+  - **Instant Trigger Feedback**: Triggering a reload via click or keyboard shortcut immediately pulses the reload icon, giving instant tactile feedback that your refresh was received.
+
+### Improvements
+
+- **Editor & Multi-Tab Performance**:
+  - **Background Tab Optimization**: Hidden tabs now pause expensive Live Preview decoration rendering and viewport recalculations until you switch back to them, drastically reducing CPU usage when keeping multiple tabs or split panes open.
+  - **Fast Incremental Document Parsing**: Text updates in lengthy notes now use smart structural caching, updating table, math block, and code fence ranges on the fly without repeatedly scanning the entire document on every keystroke.
+  - **Non-Blocking Indexing & Debounced Word Count**: Note metadata caching and word-count stats are now decoupled from immediate typing, preventing micro-stutters during rapid note taking in large files.
+
+- **Workspace Polish & Tactile Feedback**:
+  - **Tactile Button Micro-Interactions**: Navigation and toolbar buttons across the main workspace and VaporNote now feature subtle press animations for a more responsive, tactile desktop feel.
+
+### Fixes
+
+- **Tab State Synchronization**:
+  - **Decoration Refresh on Tab Activation**: Fixed an issue where documents modified in the background could occasionally display stale or unrendered Live Preview decorations when switching back into the tab.
+
 ## 0.1.0-alpha.76 - 2026-12-16
 
 ### New Features
