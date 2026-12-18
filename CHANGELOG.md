@@ -1,3 +1,13 @@
+## 0.1.0-alpha.78 - 2026-12-17
+
+### New Features
+
+- **Web Viewer Context Menu**:
+  - **Native Right-Click Menu**: Integrated browser tabs and VaporNote web views now feature a dedicated right-click context menu, bringing standard browsing conveniences directly into your research workflow.
+  - **Text Selection & Clipboard Controls**: Easily copy highlighted text or access Cut, Copy, Paste, and Select All controls inside editable web fields with standard keyboard shortcuts.
+  - **Link Actions**: Right-click links to quickly copy the destination address or open URLs directly into a new tab without losing your place.
+  - **Page Navigation & Inspect Element**: Quickly navigate backward, forward, or reload pages, and inspect web page elements at precise cursor coordinates via built-in developer tools.
+
 ## 0.1.0-alpha.77 - 2026-12-16
 
 ### New Features
