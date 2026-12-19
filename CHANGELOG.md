@@ -1,3 +1,42 @@
+## 0.1.0-alpha.80 - 2026-12-19
+
+### New Features
+
+- **Extension Unpublishing Workflow**:
+  - **One-Click Catalog Removal**: Extension authors can now unpublish their community extensions directly from both the Installed and Explore tabs in Settings.
+  - **Guided Unpublish Dialog**: A confirmation modal guides you through the process, clarifying that unpublishing removes the entry from the community directory while preserving your local files, personal GitHub repositories, and existing user installations.
+  - **Automated Registry Submissions**: Mirage automatically creates the appropriate branch, submits the removal pull request to the community registry, and provides a direct link to track the status on GitHub.
+
+- **Real-Time Registry Reconciliation**:
+  - **Live Submission Tracking**: An automated background reconciler monitors active extension publishing and unpublishing pull requests in real time while the settings view is open.
+  - **Automatic State Transitions**: Your extension cards seamlessly transition between pending, merged, published, and unpublished states as pull requests are reviewed and merged, without requiring manual app restarts.
+  - **Submission Status Alerts**: Mirage will immediately notify you if a registry submission pull request was closed without merging, keeping you informed of your extension's publication status.
+
+### Improvements
+
+- **Extension Publishing Integrity**:
+  - **Accurate Change Detection**: Publishing is intelligently disabled when an extension is already published and has no changes, with informative tooltips indicating when new modifications are needed.
+  - **Asset-Aware Modification Tracking**: The publisher now verifies companion assets (such as `styles.css`) alongside `main.js`, ensuring styling and code tweaks are properly recognized as pending updates.
+  - **Ignored Documentation Changes**: Edits to documentation files like `README.md` and runtime-irrelevant fields in `manifest.json` no longer trigger false "stale code" reload warnings in the extension manager.
+  - **Automatic Stale Release Cleanup**: When republishing an extension that was previously unpublished or had an interrupted release, Mirage automatically replaces stale GitHub releases and Git tags on your repository.
+  - **Fork Auto-Syncing**: Mirage automatically synchronizes your fork of the community extensions repository before opening pull requests, avoiding merge conflicts.
+
+- **Extension Manager UI Polish**:
+  - **Refined Action Layout**: Extension cards now feature an organized primary and secondary action layout, preventing button wrapping and visual crowding on narrower windows.
+  - **Clearer Status Badges**: Added dedicated status indicators for in-flight updates, unpublishing requests, and catalog merge status.
+
+- **Community Catalog Synchronization**:
+  - **Reliable Catalog Updates**: Catalog metadata queries now bypass intermediary caching layers, ensuring newly merged or removed extensions reflect promptly in the Explore tab.
+  - **Self-Healing Catalog Sync**: If your local incremental sync stream falls behind the latest registry sequence, Mirage automatically falls back to a clean snapshot download to maintain catalog integrity.
+
+### Fixes
+
+- **Extension Publishing**:
+  - **Resolved Fork SHA Conflicts**: Fixed an issue where updating an existing extension entry in a catalog fork could fail due to mismatched file references.
+  - **Prevented False Code Modification Alerts**: Resolved an issue where saving extension metadata or description tweaks falsely marked the extension's runtime code as modified.
+- **Catalog Synchronization**:
+  - **Fixed Catalog Lags**: Resolved an issue where out-of-order delta updates could cause the local catalog view to display outdated extension listings.
+
 ## 0.1.0-alpha.79 - 2026-12-18
 
 ### New Features
