@@ -1,3 +1,62 @@
+## 0.1.0-alpha.81 - 2026-12-19
+
+### New Features
+
+- **Goals Graph Focus Modes**:
+  - **Focus Canvas Modes**: Easily toggle the Goals Graph between `All`, `Highlight`, and `Focus` modes via a new control bar in the top-right corner.
+  - **Focused Visualization**: `Highlight` emphasizes `#focus` tasks and their goal paths with an amber and purple glow while dimming unrelated nodes; `Focus` isolates the graph to strictly display active focus tasks and their upstream goal hierarchy.
+  - **Inline Completed Toggle**: Show or hide completed `#focus` tasks directly on the graph without altering your global task visibility settings.
+  - **Direct Graph Deep-Linking**: Launch the Goals Graph directly into Focus mode from the AI Planner sidebar using the new expand (`↗`) button.
+
+- **AI-Suggested Tentative Scheduling (`🤖`)**:
+  - **Separate Human vs. AI Dates**: The planner now distinguishes between committed human schedule dates (`📅`) and tentative AI suggestions (`🤖 YYYY-MM-DD ⏰`).
+  - **Agenda Calendar Integration**: A dedicated "AI Suggestions" filter toggle in the Agenda view allows you to toggle tentative schedule slots on and off.
+  - **Distinct Visual Styling**: AI-scheduled items render with a dashed purple border and robot icon (`🤖`) in day, week, and month calendar views.
+  - **Silent Notifications**: Tentative AI suggestions are excluded from system notifications and overdue badges so they never cause unwanted distraction.
+
+- **Configurable AI Tasks Folder**:
+  - **Dedicated AI Directory**: Configure a dedicated workspace folder (defaults to `(AI)`) in **Settings → Progress Planner** where the AI creates and maintains Goal and Task notes.
+  - **Automatic Indexing**: Notes in the AI folder are automatically included in the planner cache and goal graphs even when strict folder scoping is enabled.
+
+- **Unified Patch Engine for AI Planning**:
+  - **Standardized Patching**: AI responses now use Mirage's unified ````patch```` format with surgical `SEARCH/REPLACE` blocks and clean whole-file replacements.
+  - **Atomic Validation**: Every incoming plan is validated before disk writes occur, guaranteeing your notes remain untouched if an error or ambiguity is found.
+
+### Improvements
+
+- **Native Markdown Block Linking**:
+  - **Wiki-Link Dependencies**: Task prerequisites now leverage standard Markdown block anchors (`^blockId`) and wiki-links (`[[#^id]]` or `[[Note#^id]]`) rather than proprietary tags.
+  - **Cross-File Checkbox Linking**: Easily link tasks across different project notes or drag-and-drop to create prerequisites across files.
+
+- **Dynamic Goal Grouping & Theming**:
+  - **Goal-Grouped Checklist**: The AI Planner's Focus tab now groups tasks under their respective Goal notes with clean accent dots and clickable note headers.
+  - **Decoupled Pillars**: Retired rigid, hardcoded pillars in favor of dynamic Goal notes identified by frontmatter tags (`tags: [goal]`).
+
+- **Human Schedule & Note Protection**:
+  - **Protected Schedule Markers**: Automated guards strictly block AI plans from adding, altering, or removing human `📅` dates, `⏰` times, or frontmatter scheduling fields.
+  - **Accidental Deletion Safeguards**: The AI planner is restricted from deleting Markdown notes; completed or canceled goals are instead safely updated with `status: done`.
+  - **Workspace Scope Boundaries**: New notes can only be created inside the designated AI tasks directory or context folder, keeping root directories clean.
+
+- **Streamlined AI Planner Sidebar**:
+  - **Simplified Navigation**: Streamlined tabs to `Focus`, `Bundle`, and `Apply`.
+  - **One-Click Check-In**: A new **Copy Check-In** button copies your current `#focus` tasks and progress directly to your clipboard for quick pasting into AI conversations.
+  - **Compact Info Drawer**: Collapsible drawer keeps your overview, continuity notes, and Daily Anchors easily accessible without cluttering your daily task list.
+
+- **UI & Graph Polish**:
+  - **Title Overflow Fix**: Improved text wrapping and truncation prevents longer task and goal titles from overflowing node cards on the graph.
+  - **Smoother Graph Camera**: Enhanced pan, zoom, and auto-fit behaviors across both compact sidebar graphs and the main Goals Graph view.
+
+### Fixes
+
+- **Schedule Rescheduling Overwrites**:
+  - Fixed an issue where rescheduling an item in Agenda view could overwrite or strip out coexisting human `📅` or AI `🤖` date markers.
+- **Overdue Task False Positives**:
+  - Tentative AI dates in the past no longer increment the overdue task counter in the Agenda header.
+- **Redundant Graph Edges**:
+  - Fixed a graph issue where tasks with explicit same-file links (`[[#^id]]`) at indentation 0 would erroneously inherit an extra dependency edge from the parent file itself.
+- **Date Modal Input Bleed**:
+  - The date assignment modal now cleanly ignores tentative AI `🤖` timestamps when parsing human date and time fields.
+
 ## 0.1.0-alpha.80 - 2026-12-19
 
 ### New Features
