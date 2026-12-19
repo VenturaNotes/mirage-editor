@@ -1,3 +1,30 @@
+## 0.1.0-alpha.79 - 2026-12-18
+
+### New Features
+
+- **Background Tabs**:
+  - **Cmd/Ctrl+Click on Wikilinks**: You can now Cmd+Click (macOS), Ctrl+Click (Windows/Linux), or middle-click any internal `[[wikilink]]`—including links inside tables—to open notes, PDFs, and images in a background tab without losing your place or focus in the active note.
+  - **Background Web Links**: Links clicked with Cmd/Ctrl or middle-click in web viewer tabs or VaporNote now correctly respect the background-tab action, allowing articles and documentation to load silently in adjacent tabs.
+  - **Informative Tooltips**: Hovering over internal wikilinks now displays updated shortcut hints indicating that Cmd/Ctrl+Click opens the target in the background.
+
+### Improvements
+
+- **Workspace Terminology**:
+  - **Unified "Workspace" Experience**: References across the app to legacy naming have been updated to "Workspace" across the Welcome Screen, Settings modal, File Tree, Search Sidebar, and Command Palette (e.g., "Open Existing Workspace", "Switch Workspace", and "Workspace Root").
+  - **Refined Settings & Prompts**: Settings sections, file operation prompts, and dialogs now consistently reflect workspace-level settings and folder paths.
+- **Window Presentation & Startup**:
+  - **Flicker-Free Application Launch**: The main window now renders smoothly behind the scenes before presenting on screen, eliminating white flashes and layout jumps upon launch.
+  - **Reliable Fullscreen & Maximize Restoration**: Improved startup logic properly honors your previous window state, ensuring fullscreen and maximized configurations restore seamlessly without dropped window-server states on macOS.
+
+### Fixes
+
+- **Fullscreen & Display Transitions**:
+  - **Modal & Web View Alignment**: Entering or exiting fullscreen mode now automatically recalibrates and repositions modal overlays and embedded browser/PDF views, preventing misaligned split panes and clipped contents.
+- **Workspace Layout & Tab Saving**:
+  - **Layout State Persistence**: Fixed a state-handling bug during layout saves to guarantee that complex split panes, custom spaces, and tab arrangements save and restore reliably across app restarts.
+- **VaporNote Focus Management**:
+  - **Non-Intrusive Background Tabs**: Opening links or documents in the background within VaporNote will no longer unexpectedly unminimize, restore, or pull window focus away from your active work.
+
 ## 0.1.0-alpha.78 - 2026-12-17
 
 ### New Features
