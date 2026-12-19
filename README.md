@@ -17,7 +17,7 @@ Your work is stored as plain files in a folder you control. Notes are standard M
 
 | Feature | Description |
 | :--- | :--- |
-| **Precision PDF Anchors** | Pin citations to exact spatial coordinates on PDF pages; citing notes across your vault update automatically if you move the pin. |
+| **Precision PDF Anchors** | Pin citations to exact spatial coordinates on PDF pages; citing notes across your workspace update automatically if you move the pin. |
 | **Integrated Browser** | Sandboxed Chromium web tabs with full history restoration, search engine choice, YouTube video controls, ad blocking, and incognito mode. |
 | **Floating Terminal** | An 8-direction resizable pseudo-terminal (`node-pty` + `xterm.js`) with tabs and focus mode that stays alive in the background. |
 | **Split-Pane Workspace** | Flexible binary split layout supporting notes, web pages, and PDFs side-by-side with intuitive drag-and-drop tab docking. |
@@ -41,8 +41,8 @@ Your work is stored as plain files in a folder you control. Notes are standard M
 - **Fast Navigation**:
   - **Quick Switcher (`Cmd+O`)**: Fast fuzzy file search with custom prefix rules (e.g. scoping to specific folders), alias matching, and recent history ranking.
   - **Heading Switcher (`Cmd+Shift+H`)**: Jump directly to any heading level in the active note.
-  - **Global Vault Search (`Cmd+Shift+F`)**: Multi-threaded worker search supporting exact phrases, regex (`.*`), tag queries, and path filters.
-- **Safe Linking & Disambiguation**: Bidirectional `[[wikilinks]]` with negative caching for fast lookups. When creating notes that share a name with existing files, Mirage automatically path-qualifies references across the vault to eliminate broken backlinks.
+  - **Global Workspace Search (`Cmd+Shift+F`)**: Multi-threaded worker search supporting exact phrases, regex (`.*`), tag queries, and path filters.
+- **Safe Linking & Disambiguation**: Bidirectional `[[wikilinks]]` with negative caching for fast lookups. When creating notes that share a name with existing files, Mirage automatically path-qualifies references across the workspace to eliminate broken backlinks.
 
 ### Built-in Web Viewer
 - **Multi-Tab Research Browsing**: Browse documentation and papers alongside your notes without switching apps.
@@ -58,8 +58,8 @@ Your work is stored as plain files in a folder you control. Notes are standard M
 
 ### Precision PDF Anchors
 - **Spatial Coordinate Citations**: Pin exact citations to PDF pages: `[[paper.pdf#p=4&pt=350,620|Paper, p. 4]]`.
-- **Citing Drawer**: A slide-out panel lists every note across your vault citing the PDF, grouped by page with context snippets.
-- **Interactive Relocation**: Hold `Cmd` and drag an anchor pin to a new position on the page—every note citing that pin across your vault updates its link coordinates automatically.
+- **Citing Drawer**: A slide-out panel lists every note across your workspace citing the PDF, grouped by page with context snippets.
+- **Interactive Relocation**: Hold `Cmd` and drag an anchor pin to a new position on the page—every note citing that pin across your workspace updates its link coordinates automatically.
 - **Reading Comfort**: Smooth element-anchored zoom, selectable text layer, link annotation support, in-document search (`Cmd+F`), and a chalkboard dark mode (`Alt+D`).
 
 ### Floating Terminal
@@ -92,7 +92,7 @@ Your work is stored as plain files in a folder you control. Notes are standard M
 
 ### AirSketch
 - **Live Drawing Canvas**: Draw on an iPad or tablet with Apple Pencil support, pressure sensitivity, palm rejection, vector shapes, lasso selection, and zoom.
-- **Instant Note Sync**: Drawings save as vector `.svg` files in your vault and automatically update live inside note image embeds.
+- **Instant Note Sync**: Drawings save as vector `.svg` files in your workspace and automatically update live inside note image embeds.
 
 ### Extending Mirage
 Mirage extensions are zero-build **CommonJS** modules that execute directly in Node/Electron with full access to the public `AppContext` API (`mirage.d.ts`).
@@ -113,7 +113,7 @@ Mirage extensions are zero-build **CommonJS** modules that execute directly in N
 | :--- | :--- |
 | `Cmd+P` | Command Palette (MRU command history) |
 | `Cmd+O` | Quick Switcher (open note or search by prefix) |
-| `Cmd+Shift+F` | Global Vault Search |
+| `Cmd+Shift+F` | Global Workspace Search |
 | `Cmd+Shift+H` | Heading Switcher (jump to section in active note) |
 | `Cmd+E` | Toggle Editor Mode (Live Preview / Source) |
 | `Cmd+T` | Open New Tab (Home Launchpad) |
@@ -149,7 +149,7 @@ Mirage isolates heavy web rendering, complex PDF layout engines, and native term
           │               │                      │               │
 ┌─────────▼─────┐ ┌───────▼────────┐ ┌───────────▼─────────┐ ┌───▼───────┐
 │ Main Renderer │ │ Overlay Stages │ │ Workspace Views     │ │ VaporNote │
-│ · Vault       │ │ · Modals       │ │ · Sandboxed WebViews│ │ Stage     │
+│ · Workspace   │ │ · Modals       │ │ · Sandboxed WebViews│ │ Stage     │
 │ · Cache       │ │ · Toasts       │ │ · PDF.js Renderers  │ │ · Web &   │
 │ · CodeMirror 6│ │                │ │   (Independent      │ │   PDF     │
 │ · Extensions  │ │                │ │    Processes)       │ │   Views   │
@@ -161,9 +161,9 @@ Mirage isolates heavy web rendering, complex PDF layout engines, and native term
 - **Zero-DOM WebViews**: Web and PDF tabs run as native `WebContentsView`s. When tabs close, their underlying processes are destroyed immediately, returning memory to the OS.
 - **Input & Keyboard Router**: The main process coordinates focus between CodeMirror, web views, PDF viewports, and floating stages to ensure hotkeys like `Cmd+W` or navigation chords trigger reliably regardless of which surface is focused.
 - **O(1) Metadata Resolution**: Fast exact-path and basename indexes resolve wikilinks instantly. Missing links use negative caching to avoid redundant filesystem checks.
-- **Atomic File Operations**: Vault configuration and state updates are written through temporary files and atomic renames to prevent corruption during unexpected shutdowns.
+- **Atomic File Operations**: Workspace configuration and state updates are written through temporary files and atomic renames to prevent corruption during unexpected shutdowns.
 - **Collision Auto-Disambiguation**: Creating a note that shares a basename with another file triggers automatic link rewriting across citing documents to guarantee reference integrity.
-- **Non-Blocking Indexing**: Two-phase stat scanning and asynchronous chunking keep memory overhead low and prevent UI stutter during initial vault indexing.
+- **Non-Blocking Indexing**: Two-phase stat scanning and asynchronous chunking keep memory overhead low and prevent UI stutter during initial workspace indexing.
 - **Layout-Aware Input Normalization**: Keyboard handling resolves physical scan codes against software layout maps (e.g. Dvorak, Colemak, AZERTY) so custom shortcuts remain consistent.
 
 ## Installation
@@ -171,7 +171,7 @@ Mirage isolates heavy web rendering, complex PDF layout engines, and native term
 1. Download the latest release from the [Releases](../../releases) page.
 2. Drag **Mirage Editor** to your Applications folder.
 3. *Note on macOS Gatekeeper*: Mirage is currently in early alpha. If macOS flags the app upon first launch, right-click the app icon and select **Open**, or navigate to **System Settings → Privacy & Security** and click **Open Anyway**.
-4. Select or create an empty directory to serve as your vault. Mirage will initialize a `.mirage-editor/` folder inside it for vault configuration and extensions.
+4. Select or create an empty directory to serve as your workspace. Mirage will initialize a `.mirage-editor/` folder inside it for workspace configuration and extensions.
 
 ## Mirage Cloud (Coming Soon)
 
