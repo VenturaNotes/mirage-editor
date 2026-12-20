@@ -1,3 +1,49 @@
+## 0.1.0-alpha.83 - 2026-12-20
+
+### New Features
+
+- **Workspace Tags Sidebar View**:
+  - **Dedicated Tags Panel**: Browse, filter, and explore all tags across your entire workspace from a dedicated panel in the right sidebar.
+  - **Flexible Sorting**: Sort tags alphabetically or by note frequency in ascending or descending order.
+  - **Instant Tag Search**: Click any tag (or press `Enter` / `Space`) to immediately run a global search for notes containing that tag.
+  - **Command Palette Integration**: Open the panel directly via the new `Workspace Tags: Open View` command.
+
+- **Frontmatter Property Search**:
+  - **Bracketed Query Syntax**: Target YAML frontmatter properties directly from the search bar using bracket syntax, such as `[status]`, `["due date"]`, or `[status:active]`.
+  - **Negated Property Filters**: Exclude notes containing specific properties by prefixing queries with a minus sign (e.g., `-[draft]`).
+  - **Matched Property Previews**: Frontmatter search results now highlight matching property keys and values in the search results list.
+
+### Improvements
+
+- **Workspace Properties View**:
+  - **Streamlined Layout**: Replaced the previous multi-level tree with a clean, flat list displaying property names and their total note counts for faster browsing.
+  - **One-Click Filtering**: Clicking any property key instantly opens a global search filtered by that property.
+  - **Keyboard Navigation & Accessibility**: Added full keyboard navigation support with prominent focus outlines for seamless navigation.
+
+- **Note Navigation & Line Jumping**:
+  - **Flicker-Free Navigation**: Opening a note at a specific line (e.g., from search results) now masks intermediate layout shifts, preventing jarring visual jumps.
+  - **Precise Viewport Positioning**: Automatically aligns target lines to an optimal viewing position near the upper-middle of the screen upon opening.
+
+- **Live Preview Math Rendering**:
+  - **Adjacent Math Support**: Seamlessly renders consecutive inline math expressions placed side-by-side (such as `$a$$b$` or adjacent binomial coefficients) without breaking syntax or misinterpreting them as display blocks.
+  - **Protected Inline Code**: Ensured math-like delimiters inside inline backticks remain untouched and format strictly as code.
+  - **Currency Disambiguation**: Maintained safe detection for monetary values (such as `$5 and $10`) without accidentally initiating math blocks.
+
+- **Search Results Interface**:
+  - **Cleaner Result Snippets**: Removed redundant line-number badges from individual match lines to reduce visual clutter, while keeping full click-to-line navigation intact.
+  - **Updated Search Tips**: The search sidebar empty state now lists property filter syntax alongside existing path, file, and tag filters.
+
+### Fixes
+
+- **Sidebar Panel Visibility**:
+  - **Reliable Panel Activation**: Resolved an issue where panels in the right sidebar (such as Properties or Tags) could fail to initialize or refresh their content when opening a collapsed sidebar.
+
+- **Search Precision**:
+  - **Eliminated False Body Matches**: Property searches now strictly evaluate note frontmatter, eliminating false positives caused by colons or matching words appearing in the note body.
+
+- **Math Block Isolation**:
+  - **Prevented False Multi-Line Blocks**: Fixed a parser bug where adjacent inline math delimiters could mistakenly open an unclosed multi-line display math block across subsequent paragraphs.
+
 ## 0.1.0-alpha.82 - 2026-12-19
 
 ### New Features
