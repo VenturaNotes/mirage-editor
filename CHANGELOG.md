@@ -1,3 +1,37 @@
+## 0.1.0-alpha.82 - 2026-12-19
+
+### New Features
+
+- **Workspace Properties View**:
+  - **Workspace Metadata Explorer**: A dedicated new panel that automatically aggregates and organizes all frontmatter properties and metadata keys used across your entire workspace.
+  - **Values Breakdown & Navigation**: View note counts, browse unique values, identify empty entries, and expand any value to see all associated notes with quick-open navigation (including Cmd/Ctrl+Click to open in a new tab).
+  - **Filtering & Sorting**: Live-filter properties by name or value, and toggle sorting between note count and alphabetical order.
+  - **Global Search Integration**: Click the inline search button next to any property or tag to instantly launch a workspace-wide search for that term.
+  - **Command Palette Access**: Easily open the panel at any time using the new command *Workspace Properties: Open View*.
+
+- **Flexible Multi-Pane Sidebars & Vertical Splitting**:
+  - **2-Pane Vertical Stacking**: Drag any tab toward the bottom half of either the left or right sidebar to split it into independent top and bottom panes, letting you view multiple tools simultaneously (such as Files on top and Properties or AI Planner on the bottom).
+  - **Adjustable Split Divider**: Resize vertical split panes by dragging the divider bar, or double-click the divider to immediately reset to an even 50/50 proportion.
+  - **Drag-and-Drop Layout Customization**: Seamlessly reorder tabs, move panels between the left and right sidebars, or stack them into vertical splits with real-time drop indicators and ghost tab previews.
+  - **"Manage Views" Menu**: A new button on each tab strip opens a popover to quickly dock, undock, or migrate panels across sidebars and split slots without manual dragging.
+  - **Workspace Layout Persistence**: Custom sidebar layouts—including docked views, active tabs, and split dimensions—are automatically saved and restored per workspace.
+
+### Improvements
+
+- **Sidebar Responsive Layout & UI Polish**:
+  - **Unified Dimensions & Scrollbars**: Standardized sidebar width constraints and introduced unified, sleek dark scrollbars with blue accent indicators across both sidebars.
+  - **Adaptive Split Layouts**: Optimized the Extensions workbench, AI Planner timeline, and DAG canvases to flex and wrap gracefully when housed in smaller split-pane layouts.
+  - **Helpful Empty States**: If all tabs in a sidebar pane are closed or moved, a dedicated empty state provides a one-click shortcut to re-dock views.
+- **Terminology Consistency**:
+  - **Workspace-First Naming**: Standardized user-facing labels, settings descriptions, and security audit copy to consistently refer to "workspaces".
+
+### Fixes
+
+- **Panel Performance & Focus Retention**:
+  - **Scoped Panel Refreshes**: Background updates for extensions and the Progress Planner are now scoped directly to their target views, preventing unnecessary redraws of unrelated sidebar panels.
+  - **Focus & Interaction Routing**: Corrected sidebar click detection so interacting with the File Tree or Properties panel preserves active focus and reliably routes note selection.
+  - **Boundary-Constrained Menus**: Fixed the View Management popover positioning to stay strictly within sidebar boundaries, eliminating rendering collisions with open web views.
+
 ## 0.1.0-alpha.81 - 2026-12-19
 
 ### New Features
