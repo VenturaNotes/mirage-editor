@@ -1,3 +1,46 @@
+## 0.1.0-alpha.84 - 2026-12-20
+
+### New Features
+
+- **Prose Spell Checker & Custom Dictionary**:
+  - **Inline Spellcheck for Markdown**: Native spellchecking is now active across Markdown notes, highlighting misspelled words with a subtle wavy red underline.
+  - **Context-Aware Skipping**: The spellchecker automatically skips YAML frontmatter, inline and fenced code blocks, LaTeX math blocks, URLs, emails, tags, and internal link syntax so technical content is never falsely flagged.
+  - **Distraction-Free Typing**: Words currently being typed under the caret are automatically deferred from spellchecking until you move away, preventing underlines from flickering mid-word.
+  - **Spelling Suggestions Context Menu**: Right-clicking any flagged word provides dictionary suggestions, a one-click option to replace the word, and an **Add to Dictionary** option.
+  - **Custom Dictionary Management**: A dedicated dictionary manager in Workspace Settings lets you search, filter, and remove previously added custom words.
+
+- **Interactive Image Resizing in Live Preview**:
+  - **Interactive Drag Handles**: Clicking an image in Live Preview displays four corner resize handles, allowing you to fluidly scale images with automatic aspect ratio preservation.
+  - **Live Dimension Badge**: A floating pixel readout displays the exact width in real time as you drag.
+  - **Automatic Syntax Sync**: Resizing automatically updates Markdown syntax in place, supporting both Wikilinks (e.g., `![[image.png|300]]`) and standard Markdown links (e.g., `![alt|300](url)`).
+  - **Double-Click to Edit**: Double-clicking a rendered image quickly focuses the underlying Markdown source syntax for manual adjustments.
+
+- **Clipboard Image Context Menu Pasting**:
+  - **Right-Click Image Paste**: Right-clicking in an editor with an image in your clipboard now supports pasting it directly into your note, automatically saving it as a vault attachment and inserting the appropriate embed link.
+
+### Improvements
+
+- **List & Task Checkbox Navigation**:
+  - **Smart Vertical Caret Clamping**: Pressing Up or Down arrow keys into indented bullet items, numbered lists, or task checkboxes now snaps the cursor cleanly to the start of the item's text rather than landing inside hidden indentation or syntax prefixes.
+  - **Seamless Checkbox Arrow Traversal**: Left and Right arrow keys now transition smoothly across task checkboxes without jumping unexpected distances or trapping the caret.
+  - **Task Checkbox Reveal**: Moving the caret directly into a checkbox prefix in Live Preview reveals the underlying Markdown syntax (`- [ ]`) for quick keyboard editing, returning to the interactive checkbox widget when you step away.
+  - **Smart Enter on Indented Lists**: Pressing Enter before the first character of an indented list item now cleanly splits the line and preserves proper indentation and spacing on the newly created bullet above.
+
+- **Sidebar Tab Drag-and-Drop Polish**:
+  - **Natural Cursor States**: Sidebar tabs now display a standard pointer cursor by default and only switch to a grabbing cursor once a drag movement is deliberately initiated past a 4px threshold.
+  - **Drag Cursor Lock**: While dragging a sidebar tab, the grabbing cursor remains consistently locked across the window, suppressing unintended hover flicker over neighboring tabs.
+
+### Fixes
+
+- **Image Alignment in Lists**:
+  - Fixed an issue where images embedded inside bullet lists or task items were forced onto full-width block rows, ensuring inline images align properly with list markers and surrounding text.
+
+- **Context Menu Selection Retention**:
+  - Fixed an issue where right-clicking an editor selection could unintentionally reset the active cursor position before clipboard or edit actions were executed.
+
+- **Hidden Indentation Traps in Indented Checkboxes**:
+  - Fixed an issue where pressing arrow keys across indented task items could cause the cursor to get stuck inside hidden leading whitespace.
+
 ## 0.1.0-alpha.83 - 2026-12-20
 
 ### New Features
