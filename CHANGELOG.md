@@ -1,3 +1,38 @@
+## 0.1.0-alpha.85 - 2026-12-20
+
+### New Features
+
+- **Collapsible Callout Cards**:
+  - **Foldable Callout Blocks**: Support for collapsible Markdown callouts using `> [!type]-` (collapsed by default) and `> [!type]+` (expanded by default). Collapsed callouts collapse into compact visual cards displaying the type icon, title, and theme accent.
+  - **Inline Editing in Live Preview**: Expanded callout headers and body lines can now be edited seamlessly in-place without switching modes or triggering modal edit states—prose, lists, headings, and code blocks render live inside the callout container.
+  - **Themed Callout Types**: Distinct visual styling for common callout variants, including tips, warnings, danger alerts, examples, and quotes.
+  - **Task State Synchronization**: Callouts nested under checklists automatically adapt their appearance, dimming slightly when the parent task is marked complete.
+
+- **Paste as Callout**:
+  - **One-Step Context Conversion**: Added the `Editor: Paste as Callout` command to the Command Palette, enabling quick conversion of clipboard text into a formatted, collapsible callout.
+  - **Intelligent Nesting**: Automatically detects the current line context; pasting under a checklist item or indented list neatly indents the callout to preserve task hierarchy.
+  - **VaporNote Integration**: Supports triggering callout pasting directly in active VaporNote tabs as well as main editor views.
+
+### Improvements
+
+- **Callout Editing & Cursor Flow**:
+  - **Clean Copy & Cut**: Copying or cutting text across callout body lines now strips out markdown blockquote prefixes (`> `), keeping pasted content clean and immediately usable elsewhere.
+  - **Seamless Caret Navigation**: Arrow keys (`ArrowLeft`, `ArrowRight`) and line navigation shortcuts (`Cmd+Left`, `Cmd+Backspace`) skip past hidden quote syntax so the cursor never gets trapped inside blockquote markers.
+  - **Indent Guide Alignment**: Indented callouts now display vertical guide lines that visually match and align with parent list hierarchies.
+
+- **Visual Line Navigation (Cmd+Left / Cmd+Right)**:
+  - **Soft-Wrapped Boundary Detection**: `Cmd+Left` and `Cmd+Right` (and `Shift+Cmd` selection) now reliably stop at visual line boundaries on wrapped lines before jumping to the beginning or end of the physical paragraph.
+  - **List & Blockquote Prefix Awareness**: Line start navigation intelligently cycles between the start of the visible text and the beginning of the line indentation.
+
+- **Progress Planner & Task Archiving**:
+  - **Callout-Aware Task Archiving**: The task archiver now recognizes task subtrees that contain blank lines and attached context callouts, ensuring entire task notes are preserved when archived.
+  - **Exclusion of Quote Checkboxes**: Checkboxes positioned inside callouts or quote blocks no longer register as incomplete subtasks, allowing completed parent tasks to archive cleanly.
+
+### Fixes
+
+- **Spellcheck**:
+  - **Hidden Text Filtering**: Spellcheck indicators now ignore text within collapsed callouts, preventing invisible misspellings from lingering in folded sections.
+
 ## 0.1.0-alpha.84 - 2026-12-20
 
 ### New Features
