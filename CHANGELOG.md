@@ -1,3 +1,20 @@
+## 0.1.0-alpha.86 - 2026-12-21
+
+### Improvements
+
+- **Callout Alignment & Geometry**:
+  - **Unified List Indentation**: Indented callouts—both expanded and collapsed—now align precisely with sibling bullet items and standard indentation steps, creating a cleaner visual hierarchy when embedding notes inside lists.
+  - **Seamless Indent Guides**: Refined indent guide line positioning and vertical bridging across callout headers and footers to eliminate microscopic visual gaps.
+  - **Text Padding Alignment**: Adjusted internal callout padding so interior titles and body text line up naturally with adjacent list content.
+
+### Fixes
+
+- **Callout Readability in Task Lists**:
+  - **Preserved Callout Contrast**: Resolved an issue where callout blocks nested under completed task items (`- [x]`) were unintentionally dimmed alongside the task, keeping callouts fully legible and vibrant regardless of parent checkbox state.
+
+- **Collapsed Callout Rendering**:
+  - **Nested Indent Retention**: Fixed a styling conflict that could cause collapsed callout cards nested within lists to lose their left indentation and snap to the margin.
+
 ## 0.1.0-alpha.85 - 2026-12-20
 
 ### New Features
