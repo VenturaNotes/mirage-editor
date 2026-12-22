@@ -1,3 +1,50 @@
+## 0.1.0-alpha.86 - 2026-12-22
+
+### New Features
+
+- **Encrypted Notes in VaporNote**:
+  - **Full VaporNote Integration**: Encrypted notes (`.mdenc`) are now fully supported inside VaporNote, allowing you to create, view, unlock, and edit password-protected files within the floating window.
+  - **Dedicated Lock Controls**: Added a quick-lock button to the VaporNote header toolbar, allowing you to instantly secure open notes at any time.
+  - **Seamless Command Palette Support**: You can now run encryption, decryption, and locking commands directly from VaporNote.
+
+- **Inline Note Unlock Screen**:
+  - **Embedded Card Interface**: Replaced modal popups with a modern, built-in lock screen embedded directly into the editor view.
+  - **Password Visibility Toggle**: Easily toggle password visibility on or off with an integrated reveal button.
+  - **One-Click Permanent Decryption**: Includes a built-in "Remove encryption" action directly on the lock screen to easily restore protected notes back to standard `.md` markdown files.
+
+- **Complete File Navigation Toolbar**:
+  - **Full Toolbar Parity**: Encrypted notes now feature the full top navigation bar in the main workspace, including Back/Forward history navigation, adaptive breadcrumbs, file management actions (Move, Rename, Duplicate, Copy, Delete), and file context menus.
+  - **Quick Lock Button**: An outline padlock button appears in the toolbar when an encrypted note is open, making re-locking instant.
+
+### Improvements
+
+- **Cross-Surface Lock & Unlock Sync**:
+  - **Real-Time Synchronization**: Unlocking or locking an encrypted note in the main editor automatically synchronizes across all open leaves and VaporNote windows without re-prompting.
+  - **Secure Session Memory**: Passwords cached in memory are automatically cleared as soon as all tabs for that note are closed or when switching vaults.
+
+- **History & Workspace Restoration**:
+  - **Tab Reopening**: Reopening previously closed tabs (`Cmd+Shift+T`) now cleanly restores encrypted notes to their secure unlock view.
+  - **Session & Back/Forward Navigation**: Navigating note history or launching the app with saved workspace tabs properly routes `.mdenc` notes through the inline lock screen rather than attempting to render raw container data.
+
+- **Quick Switcher & Wikilinks**:
+  - **Instant Search Indexing**: Converting notes to or from `.mdenc` immediately reflects in the Quick Switcher and Recent Notes without requiring a vault reload.
+  - **Smart Link Resolution**: Internal `[[wikilinks]]` automatically detect and resolve `.mdenc` files without appending redundant `.md` extensions.
+
+- **UI & Notification Polish**:
+  - **Quiet Workflow**: Removed unnecessary toast notifications when locking or unlocking notes to minimize interruptions.
+  - **Clean Tab Titles**: Removed static lock suffixes from tab headers in favor of clean document titles and clear toolbar lock status.
+
+### Fixes
+
+- **Decryption Security Guard**:
+  - **Protected Note State**: Fixed an issue where locked tabs could attempt automatic background decryption if stale session credentials remained in memory.
+
+- **Sidebar Opening to VaporNote**:
+  - **Preferred Surface Routing**: Fixed an issue where clicking `.mdenc` files from the sidebar file explorer failed to open in VaporNote when VaporNote was set as the preferred surface.
+
+- **Background Tab Focus Management**:
+  - **Unintended Focus Shifts**: Opening encrypted notes or wikilinks in the background now reliably preserves your current editor focus and viewport scroll position.
+
 ## 0.1.0-alpha.86 - 2026-12-21
 
 ### Improvements
