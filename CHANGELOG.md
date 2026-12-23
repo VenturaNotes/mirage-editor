@@ -1,3 +1,35 @@
+## 0.1.0-alpha.90 - 2026-12-22
+
+### New Features
+
+- **Web Viewer Browsing History**:
+  - **Workspace History Tracking**: Visited web pages are now automatically logged with their titles, URLs, and favicons directly inside your current workspace (capped at 1,500 entries). Browsing remains completely private while in Incognito mode or viewing local files.
+  - **Quick Search Command**: Use the new `Web Viewer: Search History` command to search your browsing history by title or URL. Press `Cmd+Enter` to launch any result directly into a background tab.
+  - **Dedicated History Manager**: Browse your past visits under **Settings → Web Viewer**, neatly organized into date groups (*Today*, *Yesterday*, *Last 7 Days*, and *Older*) with visit counters and relative timestamps. You can filter entries in real time, remove individual items, or wipe history entirely.
+  - **Two-Step Safe Clear**: Added a safe, two-step confirmation button to clear browsing history without accidental clicks, complete with `Escape` or click-outside dismissal.
+  - **Privacy Toggle**: A dedicated toggle in Web Viewer Settings lets you disable browsing history recording at any time.
+
+### Improvements
+
+- **Settings UI Polish**:
+  - **Sleek Switch Toggles**: Upgraded checkboxes across all settings panels to modern pill-style slider switches, replacing plain text labels with a cleaner, more responsive aesthetic.
+  - **In-Place Updates**: Toggling features (such as Word Count, Spellcheck, Terminal Priority, and Web Viewer tools) no longer tears down or re-renders the settings panel, eliminating visual layout jitter.
+
+- **Web Viewer Tab Navigation**:
+  - **Background Link Opening**: Selecting **Open Link in New Tab** from the webview context menu now opens links in the background, allowing you to queue up reading material without losing focus on your active page in both the main workspace and VaporNote.
+
+- **Sidebar Navigation**:
+  - **Animated Menu Chevrons**: Replaced static buttons on sidebar view headers with animated chevrons that smoothly rotate 180° when managing pane views.
+  - **Cleaner Header Titles**: Streamlined sidebar titles from "Workspace Properties" and "Workspace Tags" to concise "Properties" and "Tags" headings.
+
+### Fixes
+
+- **Tag & Link Indexing**:
+  - **Code Block Exclusion**: Prevented hex color codes (e.g., `#D98999`), sample headings, tasks, and wiki links inside fenced code blocks or inline code spans (`` ` ``) from being mistakenly indexed in your workspace tags and link graphs. Existing index caches are automatically updated.
+
+- **Web Viewer Stability**:
+  - **Sub-frame Error Prevention**: Guarded video enhancement and full-screen controls against disposed or unmounted iframes on heavy multimedia websites, preventing background runtime errors and script crashes.
+
 ## 0.1.0-alpha.89 - 2026-12-22
 
 ### New Features
