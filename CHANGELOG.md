@@ -1,3 +1,35 @@
+## 0.1.0-alpha.88 - 2026-12-22
+
+### New Features
+
+- **Website Favicons in Tabs**:
+  - **Live Website Favicons**: Web tabs in both the main workspace and VaporNote now display real site favicons directly beside the tab title, making open web pages instantly recognizable.
+  - **Smart Icon Selection**: Automatically detects and picks the crispest icon candidate available (prioritizing sharp SVG and high-resolution icons) while ignoring insecure or malformed icon sources.
+  - **Session & History Persistence**: Favicons stay attached to tabs across tab restorations, forward/backward history navigation, and "Reopen Closed Tab" actions.
+  - **Modern Vector Fallback**: Replaced the previous globe with a sleek, minimalist SVG globe icon whenever a site lacks a favicon or is loading.
+
+- **Universal HTML5 Video Enhancer**:
+  - **Works Across All Websites**: Video enhancements are no longer restricted to YouTube. The enhancer now automatically works on any HTML5 video player across the web, including videos nested within iframes and Shadow DOM players (such as Vimeo, Reddit, and course platforms).
+  - **Universal In-Window Fullscreen**: Press `F` on any website to expand the active video to fit the entire tab window without triggering distracting OS-level fullscreen takeovers. Press `Escape` at any time to return to the standard view.
+  - **Quick Speed Controls**: Tap `D` to speed up and `S` to slow down video playback in 0.1x increments (from 0.1x up to 16x), or press `R` to toggle between 1.0x and your custom speed.
+
+### Improvements
+
+- **Website Shortcuts Settings**:
+  - **Redesigned Management Interface**: Replaced bulky setting cards with a unified, compact list view featuring automatic favicon tiles and letter monograms.
+  - **Inline Editing**: Click directly on any shortcut's name or address to edit it inline—press `Enter` to commit changes or `Escape` to discard.
+  - **Clean Display Subtitles**: URLs are formatted into clean, readable domain labels, including automatic friendly titles for Google Docs, Sheets, Slides, and Drive links without exposing cluttered IDs.
+  - **Streamlined Hotkey & Shortcut Management**: Assign hotkeys with a quick "Set hotkey" pill, clear assigned keys via an inline `✕` button, remove entries with a dedicated trash button, or add new sites via the "+ Add shortcut" button.
+
+### Fixes
+
+- **Video Enhancer Input Safety**:
+  - **Typing Safeguards**: Prevented video shortcut keys (`D`, `S`, `R`, `F`) from intercepting keystrokes when typing into text boxes, search inputs, textareas, or rich-text editable fields.
+  - **Active Video Detection**: Enhanced video selection logic to correctly prioritize the video that is actually playing and visible, avoiding accidental control of hidden or background video players (e.g., when browsing video feeds).
+
+- **Web Viewer Navigation & Error Handling**:
+  - **Favicon Synchronization**: Tab favicons now reset appropriately whenever you navigate across different origins or encounter error pages, preventing outdated icons from persisting on the tab.
+
 ## 0.1.0-alpha.87 - 2026-12-22
 
 ### New Features
