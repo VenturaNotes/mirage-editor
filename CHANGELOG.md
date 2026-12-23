@@ -1,3 +1,30 @@
+## 0.1.0-alpha.89 - 2026-12-22
+
+### New Features
+
+- **Note Creation Workflow**:
+  - **Create New Note Command (`Cmd+N` / `Ctrl+N`)**: Instantly create a new note from anywhere in your workspace using the new hotkey or the Command Palette.
+  - **Location-Aware Placement**: Automatically creates notes based on your preferred location setting—vault root, the folder of your currently active file, or a custom default folder.
+  - **Smart Title Incrementing**: Untitled notes automatically increment cleanly (e.g., `Untitled`, `Untitled 1`, `Untitled 2`) without overwriting existing files or breaking existing note links.
+  - **VaporNote Context Awareness**: When triggering note creation while working in VaporNote, the new note seamlessly opens directly in your VaporNote window.
+
+### Improvements
+
+- **Global Search Navigation**:
+  - **Tab Reuse by Default**: Clicking a search match line now navigates to the result within the current tab, keeping your tab bar clean and uncluttered.
+  - **Open Results in New Tabs**: Hold `Cmd` (macOS) or `Ctrl` (Windows/Linux) while clicking any search match, "Open note" row, or overflow match button to open the note in a new tab.
+
+- **Website Shortcuts Management**:
+  - **Dedicated Management Sub-Page**: Moved website shortcuts into a dedicated view accessible via a summary card in Web Viewer Settings, keeping configuration clean and focused.
+  - **Live Filter & Search**: Added a search bar to instantly filter shortcuts by site name, raw URL, friendly domain label, or assigned hotkeys (supporting aliases like `cmd` or `opt`). Pressing `Esc` instantly clears the search.
+  - **Top-Pinned Shortcut Creation**: The "+ Add shortcut" action is now pinned to the top of the list, prepending new entries at the top so you never have to scroll through long lists to add a site.
+  - **Inline Delete Confirmations**: Added an inline "Cancel" and "Delete" confirmation prompt to prevent accidental shortcut deletion, complete with `Esc` key dismissal.
+
+### Fixes
+
+- **Editor Navigation**:
+  - **Active Tab Line Jumping**: Fixed an issue where clicking a search match for a file already open in your active tab would fail to scroll and jump the cursor to the target line.
+
 ## 0.1.0-alpha.88 - 2026-12-22
 
 ### New Features
