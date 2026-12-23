@@ -1,3 +1,46 @@
+## 0.1.0-alpha.91 - 2026-12-23
+
+### New Features
+
+- **App-Wide Light Theme & System Appearance**:
+  - **Comprehensive Color Theme Modes**: Added full support for System, Dark, and Light appearances, selectable under **Settings → Appearance**. When set to System, Mirage automatically adapts to your operating system's color scheme.
+  - **Seamless Multi-Window Sync**: Theme changes instantly apply across the entire workspace, including the primary editor, floating VaporNote windows, the PDF viewer, quick switchers, modals, web error screens, and toast notifications.
+  - **Dedicated Editor Themes**: Introduced purpose-built light themes for both Live Preview Markdown and code editing, featuring tuned syntax highlighting, subtle indent guides, and contrast-matched gutters.
+
+- **Sanitized Inline HTML & Highlight Styling**:
+  - **Rich Inline HTML Formatting**: Live Preview and Markdown tables now natively render standard inline HTML tags, including `<mark>`, `<kbd>`, `<u>`, `<sub>`, `<sup>`, `<s>`, `<del>`, `<ins>`, `<b>`, `<i>`, `<small>`, `<abbr>`, and `<code>`.
+  - **Highlighter Compatibility**: Safely supports custom background and color styling on highlights (such as `<mark style="background: #FFF3A3A6">`).
+  - **Intelligent Contrast Detection**: Mirage dynamically evaluates the luminance and opacity of your highlight backgrounds, automatically adjusting nested text, links, and code contrast so highlights stay legible on both dark and light surfaces.
+
+- **Workspace Index Rebuilding**:
+  - **Manual Index Rebuild**: Added a dedicated **Rebuild Index** action in Workspace Settings and via the Command Palette (`Workspace: Rebuild Index`) to re-parse all notes and assets from disk.
+  - **Live Progress & Stats**: Rebuilding displays indexed note and asset tallies alongside detailed progress toasts, ensuring tags, backlinks, tasks, and document structures are fully refreshed.
+
+### Improvements
+
+- **Tag Parsing**:
+  - **Numeric Tag Disambiguation**: Updated tag detection to require at least one letter or underscore. Valid tags like `#3d`, `#2026-goals`, and `#1st-release` remain supported, while issue numbers, dates, and fractions (such as `#1`, `#42`, `#2026`, or `#1/2`) are properly recognized as plain text.
+  - **Spellcheck Alignment**: The spellchecker now respects the updated tag rules, skipping valid alphanumeric tags without misclassifying numeric references.
+
+- **Modern Switch Toggles**:
+  - **Unified Toggle Design**: Replaced legacy text checkboxes across Community Extension settings, history retention options, and Mirage Cloud owner settings with clean, interactive switch sliders.
+
+- **Welcome Screen & Visual Polish**:
+  - **Reordered Onboarding**: Prioritized "Create New Workspace" on the welcome screen with unified button styles.
+  - **Refined Branding**: Updated application loading and welcome icons to use clean, drop-shadowed silhouettes that blend seamlessly into both light and dark backgrounds.
+
+- **Theme-Aware Floating & PDF Views**:
+  - **PDF Stage Adaptation**: PDF reader controls, search drawers, page navigation, and document backdrops now adapt directly to the active workspace theme.
+  - **VaporNote Theme Alignment**: Floating scratchpad tabs, header controls, and inputs now transition smoothly between dark and light modes.
+
+### Fixes
+
+- **Metadata Tag Isolation**:
+  - **Attribute Hex Color Exclusion**: Prevented hex color codes within HTML style attributes (such as `<mark style="background: #BBFABBA6">`) from accidentally registering as vault tags or task tags in the metadata index.
+
+- **Modal Dialog Theming**:
+  - **Dynamic Theme Tokens**: Replaced static dark background colors and hardcoded borders in confirmation, input, and scheduling dialogs with responsive theme tokens, eliminating visual contrast issues in light mode.
+
 ## 0.1.0-alpha.90 - 2026-12-22
 
 ### New Features
