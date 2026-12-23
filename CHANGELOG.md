@@ -1,3 +1,28 @@
+## 0.1.0-alpha.92 - 2026-12-23
+
+### New Features
+
+- **Document Properties**:
+  - **Drag-and-Drop Property Reordering**: You can now easily reorder frontmatter metadata by grabbing the drag handle (`⋮≡`) on any property row. Displaced properties smoothly shift out of the way in real time, and changes automatically update your note's YAML frontmatter when released.
+  - **Dedicated Drag & Rename Handles**: Clicking a property's label continues to trigger inline renaming, while clicking and dragging the handle is dedicated to reordering—preventing accidental edit prompts when moving rows.
+
+### Improvements
+
+- **Live Preview Selection Polish**:
+  - **Accurate Triple-Click & Multi-Line Selection**: Triple-clicking a line or selecting text across line boundaries no longer inadvertently exposes raw markdown syntax (such as checkboxes, callout prefixes, or blockquotes) on neighboring lines.
+  - **Context-Aware List Marker Reveal**: Selecting only the text inside a bullet or numbered list item keeps the visual marker intact. Expanding your selection to the start of the line cleanly reveals the underlying `- ` or `1. ` syntax for precise editing.
+- **Web Viewer & Vapor Tab Favicons**:
+  - **Verified & Resilient Favicon Loading**: Web tab favicons are now verified and processed safely in the background, preventing broken image placeholders and unauthenticated network requests in tabs.
+  - **Automatic Fallback & Lean Session Storage**: Tabs now instantly fall back to the default globe icon if a site's favicon fails or returns a 404. Saved workspace and Vapor session files no longer store redundant image data, keeping layout saves fast and lightweight.
+- **Web Browsing**:
+  - **Cleaner Incognito Notifications**: Streamlined the notification prompts displayed when toggling incognito browsing mode on and off.
+
+### Fixes
+
+- **Task & Checkbox Formatting**:
+  - **Stricter Checkbox Delimiters**: Fixed an issue where brackets immediately followed by text without a space (e.g., `- [ ]Text`) were mistakenly parsed as active task checkboxes. Checkboxes now strictly require whitespace or a line break following the closing bracket.
+  - **Metadata Cache Task Accuracy**: Aligned vault metadata indexing with markdown preview rules so improperly formatted list brackets are no longer indexed as valid tasks.
+
 ## 0.1.0-alpha.91 - 2026-12-23
 
 ### New Features
