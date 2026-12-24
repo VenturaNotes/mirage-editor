@@ -1,3 +1,24 @@
+## 0.1.0-alpha.94 - 2026-12-24
+
+### New Features
+
+- **In-App Auto-Updates**:
+  - **Silent Background Updating**: Mirage Editor can now automatically check for pre-release updates and download them quietly in the background without interrupting your workflow.
+  - **Seamless Restart & Staged Installs**: Downloaded updates stage silently and apply automatically next time you quit and reopen the app, or you can restart immediately with a single click.
+  - **Quick Menu & Command Palette Access**: Manually check for updates anytime via the native application menu (**Mirage Editor → Check for Updates…** on macOS or **File → Check for Updates…** on Windows/Linux) or via the Command Palette (**App: Check for Updates**).
+
+- **Update Preferences & Visual Status Indicator**:
+  - **Dedicated Workspace Settings Panel**: Control your update behavior under **Settings → Workspace**, featuring real-time release status descriptions, a manual update trigger, and toggles for automatic background checks and downloads.
+  - **Sidebar Update Badge & Progress Track**: A persistent status indicator at the bottom-left of the Settings modal shows your running version, live download progress, and a dedicated **Restart to Update** action whenever a new version is ready.
+
+### Improvements
+
+- **Session Preservation on Restart**:
+  - **Zero Data Loss Protection**: Applying an update safely flushes all active editor buffers, workspace layout configurations, cached metadata, and VaporNote states before restarting, ensuring your session restores seamlessly.
+
+- **macOS Security & Installation Experience**:
+  - **Apple Developer ID Signing & Notarization**: Official macOS releases now feature Apple-notarized Hardened Runtime binaries, eliminating Gatekeeper warnings and providing a smooth, trusted installation experience.
+
 ## 0.1.0-alpha.93 - 2026-12-23
 
 ### New Features
