@@ -170,8 +170,7 @@ Mirage isolates heavy web rendering, complex PDF layout engines, and native term
 
 1. Download the latest release from the [Releases](../../releases) page.
 2. Drag **Mirage Editor** to your Applications folder.
-3. *Note on macOS Gatekeeper*: Mirage is currently in early alpha. If macOS flags the app upon first launch, right-click the app icon and select **Open**, or navigate to **System Settings → Privacy & Security** and click **Open Anyway**.
-4. Select or create an empty directory to serve as your workspace. Mirage will initialize a `.mirage-editor/` folder inside it for workspace configuration and extensions.
+3. Select or create an empty directory to serve as your workspace. Mirage will initialize a `.mirage-editor/` folder inside it for workspace configuration and extensions.
 
 ## Mirage Cloud (Coming Soon)
 
