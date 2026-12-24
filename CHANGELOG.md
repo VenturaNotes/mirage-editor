@@ -1,3 +1,22 @@
+## 0.1.0-alpha.93 - 2026-12-23
+
+### New Features
+
+- **Extension Workbench**:
+  - **Persistent File Selection**: Custom file selections and exclusions are now automatically saved per extension and workspace. Your file checklist choices persist across sessions and extension switches, new files are included automatically, and removed files are cleanly pruned from memory.
+  - **Live Included Files Counter**: A dedicated badge now appears directly next to the "Files to Include" header displaying the exact count of selected files against total files (e.g., `(3/4)`), complete with full dark- and light-theme support.
+
+### Improvements
+
+- **Extension File Management**:
+  - **Default Full Inclusion**: Removed the previous 25,000-character limit that automatically unchecked large files, ensuring all extension files are included by default for a complete project context.
+  - **Refined Inventory Summaries**: Streamlined the inventory descriptions in generated modification bundles for clearer, more neutral labeling when files are excluded.
+
+### Fixes
+
+- **Extension Patching & Code Modifications**:
+  - **Nested Template Escape Safeguards**: Resolved an issue where patches containing nested template literals could silently drop escape characters (such as `\`` or `\${`). The dry-run patch validator now detects unescaped replacements upfront and provides clear diagnostic warnings rather than applying broken syntax.
+
 ## 0.1.0-alpha.92 - 2026-12-23
 
 ### New Features
