@@ -1,3 +1,37 @@
+## 0.1.0-alpha.95 - 2026-12-26
+
+### Improvements
+
+- **Markdown Editor**:
+  - **Reliable Image Attachments**: Improved image drop handling using modern system file resolution, ensuring dragged-and-dropped images reliably save to your workspace attachments folder.
+  - **Context Menu Image Pasting**: Upgraded clipboard image detection in the editor's right-click menu, allowing copied images to paste smoothly into notes even when no plain text is present.
+
+- **Web Viewer**:
+  - **In-Window Fullscreen Adaptation**: In-window video and browser fullscreen views now automatically resize and adapt when resizing or maximizing the main editor window.
+  - **Intelligent Focus Retention**: Refined surface and tab focus management so returning from web views or closing background tabs seamlessly hands keyboard focus back to your active workspace document.
+
+- **Progress Planner & Agenda**:
+  - **Agenda Timeline Rendering**: Optimized time calculation across the 24-hour agenda gutter, delivering faster week view rendering and clear 12-hour AM/PM schedule labels.
+
+- **File Operations**:
+  - **Linux Clipboard Feedback**: Added clear diagnostic notifications when copying files to the system clipboard on Linux environments lacking `wl-copy` or `xclip`.
+
+### Fixes
+
+- **Markdown Editor & Live Preview**:
+  - **Table Row Reordering**: Resolved an issue where dragging and reordering table rows in Live Preview could inadvertently mutate surrounding row data.
+  - **Cursor Scroll Visibility**: Improved scroll-into-view detection during editor transactions, ensuring your cursor and active edits stay visible on screen.
+  - **Word Count Toggle**: Fixed a potential error when clicking the status bar counter to switch between word and character count views.
+
+- **PDF Viewer**:
+  - **Page Canvas Rendering**: Fixed canvas initialization parameters during PDF page renders to ensure documents display cleanly without missing page surfaces.
+
+- **Note Encryption**:
+  - **Key Derivation Compatibility**: Resolved a buffer type issue during PBKDF2 encryption key derivation, ensuring locked notes decrypt reliably across all operating systems.
+
+- **Account Security**:
+  - **Workspace Configuration Hygiene**: Fixed GitHub credential handling so authorization tokens are thoroughly stripped from local workspace configuration files upon sign-out.
+
 ## 0.1.0-alpha.94 - 2026-12-24
 
 ### New Features
