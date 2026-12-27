@@ -1,3 +1,19 @@
+## 0.1.0-alpha.96 - 2026-12-27
+
+### Improvements
+
+- **Web Viewer**:
+  - **Embedded Media & Subframe Performance**: Optimized how ad-blocking and video-enhancement scripts are injected into subframes and embedded media players (such as YouTube iframes). Redundant background executions are now skipped, significantly reducing CPU overhead and eliminating stutter on media-heavy pages.
+
+- **VaporNote**:
+  - **Smooth Opacity Scrubbing**: Overhauled real-time transparency handling so that adjusting the opacity slider while web tabs are loading no longer causes style thrashing, interface lag, or background script pileups.
+  - **Complete Styling Parity**: Fully unified the Markdown stylesheet pipeline into VaporNote, ensuring that tables, callouts, syntax-highlighted code blocks, inline HTML, and LaTeX math formulas render with identical polish across both the main workspace and VaporNote.
+
+### Fixes
+
+- **VaporNote**:
+  - **Preserved Web Page Backgrounds**: Resolved an issue where transparency rules bled through active web views, stripping website background styling and rendering web pages transparent or unreadable. Web pages now maintain their intended backgrounds while the window canvas transitions smoothly.
+
 ## 0.1.0-alpha.95 - 2026-12-26
 
 ### Improvements
