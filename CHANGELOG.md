@@ -1,3 +1,50 @@
+## 0.1.0-alpha.98 - 2026-12-29
+
+### New Features
+
+- **Frontmatter Property Types & Controls**:
+  - **Typed Properties System**: Assign dedicated data types—including Text, List, Number, Checkbox, Date, and Date & Time—to frontmatter metadata keys across your workspace.
+  - **Interactive In-Editor Controls**: Edit metadata seamlessly within Live Preview using interactive checkboxes, dedicated date and time pickers, and number inputs.
+  - **Property Key Autocomplete**: Automatically suggests existing property keys as you type, complete with data type icons and workspace frequency counts, when adding or renaming properties.
+  - **Type Mismatch Warnings**: Displays subtle warning indicators when a note's value doesn't match its configured workspace type, preserving your original YAML without destructive overwrites.
+  - **Sidebar Type Mismatch Explorer**: Group and inspect notes containing invalid or mismatched property values from a new collapsible section in the Properties sidebar.
+  - **Context Menu Type Switcher**: Right-click any property icon or label to instantly reassign its type across the workspace.
+
+- **Inline Tag Autocomplete**:
+  - **Real-Time Tag Suggestions**: Typing `#` inside the markdown editor now opens an autocomplete popover ranking matching tags used across your notes.
+  - **Intentional Triggering**: Suggestions only trigger while typing or deleting, avoiding unwanted popups when simply moving the cursor through existing tags.
+  - **Live Preview Highlighting**: Actively edited tags display a distinct highlighted style in Live Preview until completion.
+
+### Improvements
+
+- **Frontmatter & Metadata**:
+  - **Large Frontmatter Support**: Doubled the frontmatter scan buffer to 8 KB, ensuring large metadata blocks render reliably in the Live Preview properties widget without truncation.
+  - **Robust YAML Preservation**: Improved parsing and serialization to preserve comments, quotes, inline arrays, unquoted wikilinks, and nested structures when modifying frontmatter properties.
+
+- **Keyboard Shortcuts & Layouts**:
+  - **Unified Key-Chord Engine**: Standardized shortcut capture across the editor, commands palette, and settings for consistent behavior on macOS, Windows, and Linux.
+  - **International Layout Support**: Enhanced handling for non-US keyboard layouts and Alt/Option-modified punctuation keys during shortcut recording and execution.
+
+- **File Actions Toolbar**:
+  - **Pinned Quick Actions**: Added standardized toolbar access for Move, Rename, Duplicate, Copy to Clipboard, and Delete across file tabs and local file web views.
+
+- **Theme & UI Polish**:
+  - **Light Theme Refinements**: Polished colors, borders, and contrast for the Extensions workbench, Search sidebar, Properties view, and modal dialogs.
+  - **Clean Modal Presentation**: Separated modal and editor styling to prevent workbench theme rules from bleeding into dialogs and settings views.
+
+### Fixes
+
+- **Wikilinks & Cache**:
+  - **Subfolder Link Resolution**: Resolved an issue where unresolved wikilink caches failed to clear after creating a new note in a nested subfolder.
+
+- **Tabs & Navigation**:
+  - **Tab Click Guarding**: Tab selection and drag interactions now strictly respond to primary left-clicks, preventing accidental tab switches when right- or middle-clicking.
+  - **Closed Tab History Cleanliness**: Replacing a tab in the web viewer no longer incorrectly logs the replaced page into your recently closed tabs history.
+
+- **Extensions & GitHub Authorization**:
+  - **Atomic Flow Cancellation**: Cancelling or disconnecting GitHub Device Authorization now reliably terminates background polling immediately.
+  - **Settings View Stability**: Guarded asynchronous authorization updates so navigating away from the Extensions settings page will not trigger background render errors.
+
 ## 0.1.0-alpha.97 - 2026-12-29
 
 ### Improvements
