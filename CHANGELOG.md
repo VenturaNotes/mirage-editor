@@ -1,3 +1,38 @@
+## 0.1.0-alpha.97 - 2026-12-29
+
+### Improvements
+
+- **VaporNote**:
+  - **Context-Aware Fullscreen Shortcut**: Pressing `Cmd+Ctrl+F` (macOS) while interacting with web content in VaporNote now properly toggles fullscreen for the floating VaporNote window instead of targeting the main editor window in the background.
+  - **Encrypted Notes Theme Polish**: Password lock screens and inline decryption cards inside VaporNote now share dedicated encryption styles, ensuring consistent typography and card styling across both dark and light themes.
+
+- **Progress Planner**:
+  - **Isolated View Styling**: Upgraded UI controls across the Goals Graph, Agenda, Task List, and AI Planner to use dedicated, conflict-free styles. Dropdowns, filter buttons, search fields, and badges now render consistently without visual leakage between different planner views.
+  - **Refined Theme Overrides**: Enhanced light-theme color variables across all Progress Planner views to improve contrast and ensure borders, backgrounds, and priority tags match workspace themes.
+
+- **Web Viewer & Browser Tabs**:
+  - **Unified Web Lifecycle**: Standardized browser view lifecycle management across both workspace tabs and VaporNote, providing smoother history restoration, faster reload response, and consistent tab opening behavior.
+  - **Faster Tab Teardown**: Streamlined the closing routine for web and PDF tabs, immediately releasing system memory without redundant background operations.
+
+- **Sidebar & Navigation**:
+  - **Direct Sidebar Routing**: Global search and sidebar view toggles now open directly through the unified layout manager, removing legacy fallback delays when switching views.
+  - **Sidebar Tab Polish**: Cleaned up sidebar mode tab interactions to ensure smooth drag-and-drop feedback, consistent pointer cursors, and clean text-selection prevention.
+
+- **Settings & Preferences**:
+  - **Modular Settings Navigation**: Re-architected settings sections for AirSketch, Progress Planner, VaporNote, and Quick Switcher, resulting in snappier section transitions and instantaneous hotkey and rule synchronization.
+
+### Fixes
+
+- **VaporNote**:
+  - **Window Fullscreen Scoping**: Fixed an issue where triggering fullscreen inside an OS-wide floating VaporNote window could inadvertently force the main Mirage Editor window into fullscreen instead.
+
+- **Web Viewer & PDF Tabs**:
+  - **Resource Cleanup on Tab Close**: Resolved an issue where closing browser tabs dispatched redundant teardown calls, ensuring quiet and clean process disposal.
+  - **Connection Error Tab Titles**: Corrected tab header behavior so that unreachable sites immediately update their tab titles and clear stale favicons.
+
+- **Workspace & Interface**:
+  - **Sidebar Tab Style Collisions**: Fixed shadowed CSS rule definitions on sidebar tabs that could cause visual styling inconsistencies when docking or switching side panels.
+
 ## 0.1.0-alpha.96 - 2026-12-27
 
 ### Improvements
