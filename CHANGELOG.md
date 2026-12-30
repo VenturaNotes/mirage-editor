@@ -2669,8 +2669,8 @@
 ### Changed
 
 - **Expanded Website & Retail Compatibility**:
-  - **Firewall & Bot Detection Bypass**: Overhauled network request profiles and removed artificial browser switches to resolve blocks and access denials on sites protected by advanced Web Application Firewalls (such as Akamai or Cloudflare on retail and banking sites).
-  - **Authentic Browser Identity**: Replaced fragmented User-Agent strings with clean, native Chrome headers that perfectly match underlying browser capabilities.
+  - **Native Browser Request Handling**: Stopped mutating request headers on general web traffic and removed custom browser overrides to preserve native HTTP/2 framing, resolving compatibility issues and access errors across retail, banking, and other third-party sites.
+  - **Consistent Browser User-Agent & Client Hints**: Replaced per-session User-Agent overrides with a clean Chromium User-Agent fallback so native `Sec-CH-UA` client hints and `navigator.userAgentData` stay aligned with the underlying engine (while preserving Electron's User-Agent on Google OAuth hosts and aligning brand hints where needed for SSO portals).
   - **Standardized Security Headers**: Preserved native Content Security Policies (CSP) and cookie-handling headers, preventing layout breakage and authentication failures on complex web applications.
 - **CSP-Resistant VaporNote Transparency**:
   - Migrated VaporNote web translucency to native stylesheet injection. The opacity slider now applies smoothly and reliably across all websites, including sites with strict Content Security Policies (such as Reddit and Google).
@@ -2698,9 +2698,9 @@
 
 ### Changed
 
-- **Seamless Google Sign-In & Bot Detection Bypass**:
-  - Completely overhauled Google Account authentication headers. By keeping Chromium engine tokens aligned with browser client hints (`Sec-CH-UA`) and disabling automation flags, Google sign-in rejections (*"This browser or app may not be secure"*) are eliminated.
-  - Added automatic recovery that flushes invalid authentication cookies if an account verification challenge is triggered, preventing stuck login loops.
+- **Improved Google Sign-In Compatibility**:
+  - Updated authentication request handling to align browser User-Agent metadata with native Chromium client hints (`Sec-CH-UA`), resolving Google sign-in rejections (*"This browser or app may not be secure"*).
+  - Added automatic recovery that clears rejected sign-in session data (`accounts.google.com` cookies and local storage) when an account verification error occurs, preventing stuck login loops.
 - **Accurate Surface Routing for Search & Quick Switcher**:
   - Opening links or searching via the Quick Switcher and Smart Web Search now reliably targets your main editor window whenever VaporNote is minimized or hidden, preventing tabs from quietly opening in background surfaces.
 
@@ -2975,7 +2975,7 @@
 - **Dedicated Webpage Reload (`Cmd + R`)**: Rebound and isolated browser page reloads so they can be remapped independently in Settings -> Hotkeys without interfering with the editor window.
 
 ### Fixed
-- **Embedded Web Restriction Headers**: Stripped restrictive `X-Frame-Options` and `Content-Security-Policy` headers to allow sites that normally refuse to load inside app frames to render properly.
+- **Embedded Web Compatibility**: Fixed rendering issues for sites that previously refused to load inside embedded workspace tabs. *(Superseded in `0.1.0-alpha.13`, which preserves native browser security headers.)*
 - **Window Close Glitch (`Cmd + W`)**: Resolved an issue where pressing `Cmd + W` on an empty tab state or inside an overlay could close the main application window.
 - **Modal Click Dead Zones**: Fixed modal bounds lingering after closing, which previously blocked clicks from reaching underlying workspace tabs.
 - **Cross-Surface File Sync**: Edits made to Markdown notes inside VaporNote now immediately sync to open tabs in the main workspace and update the global file cache in real time.
