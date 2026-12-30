@@ -1,3 +1,33 @@
+## 0.1.0-alpha.99 - 2026-12-30
+
+### New Features
+
+- **Interactive Wikilinks & URLs in Properties**:
+  - **Clickable Note and Web Links**: Frontmatter property values and list items now recognize and render active Wikilinks (including aliases and section anchors) as well as web URLs. Click any link to open it directly, or Cmd/Ctrl+Click to open it in a new or background tab.
+  - **Unresolved Link Tracking**: Wikilinks to files that don't yet exist are clearly marked as unresolved so you can spot missing notes at a glance.
+  - **Wikilink Autocomplete & Suggestions**: Typing `[[` inside property inputs, list pills, or the add-property field opens the Quick Switcher suggest popup, making it effortless to link other notes within metadata.
+  - **Bracket Auto-Closing**: Typing `[` automatically inserts matching brackets (`[]` and `[[]]`), with smart skip-over when typing `]` and pair deletion on Backspace.
+
+- **Multi-Line Text Properties**:
+  - **Preserved Line Breaks**: Text properties now fully preserve multi-line text and newlines instead of collapsing values into a single line.
+  - **Auto-Expanding Editor**: Editing a text property now opens an auto-sizing input area. Press `Shift+Enter` to insert a new line, and press `Enter` or `Tab` to commit your edits.
+
+### Improvements
+
+- **Properties UX & Layout**:
+  - **Context Menu Editing**: Replaced hover edit buttons with a streamlined right-click context menu ("Edit URL", "Edit item", or "Edit value"), keeping metadata cards clean and focused while preventing accidental clicks.
+  - **Responsive Text Wrapping**: Long text entries and links now wrap naturally and adjust row height to ensure full readability without truncating content.
+  - **Real-Time Link Refreshing**: Property links automatically update their resolved or unresolved visual state when files in your workspace are added, renamed, or modified.
+
+### Fixes
+
+- **Properties & Frontmatter**:
+  - **YAML Escape Handling**: Fixed an issue where escaped backslashes in quoted strings could inadvertently be interpreted as newline formatting.
+  - **Unnecessary Document Updates**: Prevented redundant file modifications from firing when confirming unchanged property values or URLs.
+
+- **Menu Display**:
+  - **Ampersand Formatting**: Fixed a display issue where menu items with ampersands (such as "Date & Time") could appear clipped or hide characters.
+
 ## 0.1.0-alpha.98 - 2026-12-29
 
 ### New Features
