@@ -1,3 +1,42 @@
+## 0.1.0-alpha.100 - 2026-12-31
+
+### New Features
+
+- **Terminal Tabs (Main Window & VaporNote)**:
+  - **Integrated Terminal Tabs**: Open full terminal sessions directly as tabs inside both the Main Window and VaporNote, alongside your notes, PDFs, and web pages.
+  - **New Terminal Commands**: Added **New Terminal Tab** (opens in whichever window is currently active), **New Terminal Tab in Main Window**, and **New Terminal Tab in VaporNote**. The existing floating command has been renamed to **New Floating Tab** for clarity.
+  - **Open from Home View**: `Cmd/Ctrl+Click` or middle-click the Terminal card on the Home tab to open it as a tab instead of launching the floating terminal.
+  - **Built-in Find Bar**: Press `Cmd/Ctrl+F` in any terminal tab to search across scrollback output—including wrapped lines and wide/CJK characters—with a Match Case (`Aa`) toggle, match counter, `Enter` / `Shift+Enter` navigation, and automatic pre-fill from selected text.
+  - **Working Directory Persistence**: Terminal tabs automatically track their current directory (via OSC 7 and OS process detection on macOS/Linux) and restore it when reopening your workspace or restoring a closed tab. If a saved directory no longer exists, tabs fall back cleanly to your workspace folder or home directory.
+  - **Tab Context Menu & Dynamic Titles**: Right-click inside a terminal tab for Copy, Paste, Select All, Clear Buffer, Find, New Terminal Tab, and Close Tab. Tab titles also update dynamically to reflect your active shell or running command.
+  - **Quick Process Restart**: When a shell or process exits, the exit code is displayed in the terminal—press `Enter` to restart the session immediately.
+
+### Improvements
+
+- **Floating Terminal Theme Sync & Polish**:
+  - **Automatic Light & Dark Theme Matching**: The floating terminal and terminal tabs now share a unified color palette that automatically syncs with Mirage's theme—updating live when you switch between light and dark modes.
+  - **Refined Chrome & Cross-Platform Fonts**: Updated terminal headers, backgrounds, borders, cursor accent colors, and slimmer scrollbars for a more cohesive look, and expanded the default monospace font stack (`Menlo`, `Monaco`, `Cascadia Code`, `Fira Code`, `Consolas`, `DejaVu Sans Mono`) for crisp rendering across macOS, Windows, and Linux.
+  - **Updated Context Menu Shortcut Hint**: The Copy menu item now displays `Cmd+C` on macOS and `Ctrl+Shift+C` on Windows/Linux.
+
+- **Extensions Workbench (Right Sidebar)**:
+  - **Inline Copy Confirmations**: Removed the separate green feedback banner in favor of direct, in-place confirmation states. **Copy Bundle File** now flashes `✓ Copied!` and **Copy Files** flashes `✓ Copied (N)` for 1.5 seconds (automatically resetting if you change your selected files or options). Clipboard errors now surface as toast notifications.
+  - **Local CLI / Terminal Section & `INSTRUCTIONS.md` Toggle**: Added a clear visual divider separating web AI bundling actions from local terminal workflows, along with a new **Write INSTRUCTIONS.md (SDK guide)** toggle (enabled by default and remembered across sessions). When enabled, opening the internal terminal writes an up-to-date `INSTRUCTIONS.md` containing the Mirage Extension SDK reference (replacing `MODIFY_PROMPT.md`); when disabled, the terminal opens cleanly without creating extra files.
+  - **Cleaner Action Cards**: Removed redundant arrow icons on bundle action cards and dropped the extra toast notification when clicking **Bundle & Open Google AI Studio**, since the app immediately opens AI Studio and switches to the Apply tab.
+
+- **Extensions Settings**:
+  - **Streamlined Installed View**: Removed the legacy Merge / Combine Extensions mode (including the Merge button, selection checkboxes, bottom dock, and synthesis modal) to keep the Installed Extensions view simpler and focused on core create, modify, fork, and publish workflows.
+
+- **Terminal Ergonomics & Navigation**:
+  - **Shell Control Shortcut Protection**: When a terminal tab is focused, shell control chords are protected from being hijacked by app shortcuts—preventing `Ctrl+<key>` from remapping to `Cmd+<key>` on macOS, and preserving core control sequences (`Ctrl+A/C/D/E/K/L/R/U/Z`) on Windows/Linux. Standard copy/paste (`Cmd+A`, `Cmd+C`, `Cmd+K` on macOS; `Ctrl+Shift+C`, `Ctrl+Shift+V`, and `Ctrl+C` when text is selected on Windows/Linux) continues to work seamlessly.
+  - **Tab History & Focus Handling**: Opening custom views (such as terminal tabs) from the Home view now properly preserves back/forward tab history, and focusing the active editor or restoring VaporNote from a minimized state cleanly restores focus and rendering to active terminal tabs.
+
+### Fixes
+
+- **Cross-Platform Terminal Launching**: Fixed shell startup on Windows and Linux by removing the hardcoded POSIX `-l` login flag. Windows now defaults to PowerShell (`-NoLogo`) and launches `cmd.exe` cleanly when configured, while macOS (`/bin/zsh` → `/bin/bash` → `/bin/sh`) and Linux (`/bin/bash` → `/bin/zsh` → `/bin/sh`) use safe shell fallback chains.
+- **Responsive Search Progress Updates**: Fixed an issue where search progress indicators could stall during large workspace scans after reaching the displayed file limit or while reading non-matching and unreadable files. Scan counts now continue updating smoothly until search completes.
+- **Settings Modal Header**: Fixed the Settings modal header briefly defaulting to "Extensions" instead of "Settings" before displaying the active section.
+- **Terminal Session Cleanup**: Ensured terminal processes are properly terminated when closing a tab, closing VaporNote, or closing a window, preventing orphaned background shell sessions.
+
 ## 0.1.0-alpha.99 - 2026-12-30
 
 ### New Features
