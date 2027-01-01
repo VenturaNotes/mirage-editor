@@ -1,3 +1,24 @@
+## 0.1.0-alpha.101 - 2027-01-01
+
+### New Features
+
+- **Properties Sidebar**:
+  - **Workspace Duplicate Keys Audit**: A new collapsible "Duplicate Keys" section helps you find notes containing duplicate or case-conflicting frontmatter keys (such as `status` and `Status`) across your entire vault.
+  - **Conflict Breakdown & Quick Navigation**: Expand any duplicate property group to see affected files, occurrence counts, and exact casing variants, with one-click jump-to-file navigation.
+  - **Search & Filter Support**: The duplicate keys section automatically filters based on your sidebar search query, making it easy to audit specific metadata across large vaults.
+
+### Improvements
+
+- **Properties Widget**:
+  - **Visual Duplicate Warnings**: Notes with duplicate frontmatter keys now feature amber warning indicators and descriptive tooltips in the editor header, making metadata issues immediately visible.
+  - **Real-Time Key Validation**: Adding or renaming a property now validates keys in real time, alerting you with inline messages and visual highlights if a key already exists (case-insensitively).
+  - **Non-Destructive Frontmatter Handling**: Files with pre-existing duplicate keys are safely preserved verbatim upon loading until you explicitly choose to rename or remove them.
+
+### Fixes
+
+- **Properties Widget**:
+  - **Accidental Key Collisions**: Blocked the submission of duplicate property names when adding or renaming keys, preventing silent YAML overwrites and conflicting metadata.
+
 ## 0.1.0-alpha.100 - 2026-12-31
 
 ### New Features
